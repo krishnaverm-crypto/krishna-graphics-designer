@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="55%" stop-color="#03261c"/>
+      <stop offset="100%" stop-color="#02140e"/>
+    </linearGradient>
+    <linearGradient id="emeraldWhite" x1="56" y1="48" x2="204" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#a7f3d0"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="mintEdge" x1="60" y1="48" x2="196" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="60" fill="url(#bgGrad)"/>
+  <rect x="3" y="3" width="250" height="250" rx="57" stroke="url(#mintEdge)" stroke-opacity="0.42" stroke-width="2"/>
+  <path d="M74 58V198" stroke="url(#emeraldWhite)" stroke-width="18" stroke-linecap="square"/>
+  <path d="M180 58L98 128L180 198" stroke="url(#emeraldWhite)" stroke-width="18" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M148 128L184 106V150L148 128Z" fill="#ffffff" fill-opacity="0.92"/>
+</svg>
