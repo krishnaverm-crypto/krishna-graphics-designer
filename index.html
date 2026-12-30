@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>Krishna Graphic Designing — Edits. Design. Web. Crafted Like Magic.</title>
+<meta name="description" content="Krishna Verma — Video Editor, Graphic Designer & Web Designer. High-impact reels, viral thumbnails, brand identities and conversion-focused websites, delivered with Apple-grade polish.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Krishna Graphic Designing">
+<meta property="og:description" content="Edits. Design. Web. Crafted Like Magic.">
+<meta property="og:type" content="website">
+<link id="faviconLink" rel="icon" href="./media/logo_1798304062598.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Krishna Graphic Designing","founder":"Krishna Verma","description":"Video Editing, Graphic Design & Web Design studio.","telephone":"+917393949755","priceRange":"₹199-₹3599","areaServed":"Worldwide","sameAs":["https://www.instagram.com/krishna_graphic_desinger","https://krivexa.lovable.app/"]}
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000;--obsidian:radial-gradient(circle at 50% 0%,#101222 0%,#050508 55%,#000 100%);
+  --glass:rgba(255,255,255,.055);--glass-b:rgba(255,255,255,.12);--glass-b2:rgba(255,255,255,.18);
+  --text:#f7f9ff;--muted:#9aa3b2;--dim:#6b7280;
+  --blue:#6ea8ff;--violet:#9b6cff;--cyan:#22d3ee;--gold:#ffc46b;--green:#34c759;--red:#ff453a;
+  --radius:22px;--radius-sm:14px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);color:var(--text);background:#050508;
+  background-image:var(--obsidian);background-attachment:fixed;
+  min-height:100vh;overflow-x:hidden;letter-spacing:-.01em;line-height:1.5;
+}
+body.modal-open{overflow:hidden}
+::selection{background:rgba(110,168,255,.35);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit}
+select option{background:#0d101b;color:#f7f9ff}
+img,video{max-width:100%;display:block}
+
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:9999;
+  background:linear-gradient(90deg,var(--blue),var(--violet),var(--cyan));transition:width .1s linear;
+  box-shadow:0 0 12px rgba(110,168,255,.6)}
+
+#bg3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+#ambientOrbs{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.32;animation:drift 22s ease-in-out infinite}
+.orb.o1{width:520px;height:520px;background:radial-gradient(circle,var(--blue),transparent 70%);top:-140px;left:-120px}
+.orb.o2{width:460px;height:460px;background:radial-gradient(circle,var(--violet),transparent 70%);top:32%;right:-160px;animation-delay:-7s}
+.orb.o3{width:420px;height:420px;background:radial-gradient(circle,var(--cyan),transparent 70%);bottom:-140px;left:26%;animation-delay:-13s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(50px,-40px) scale(1.12)}66%{transform:translate(-30px,35px) scale(.94)}}
+body.modal-open .orb,body.modal-open #chipLayer *{animation-play-state:paused!important}
+
+.grid-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;
+  background-image:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 40%,#000 0%,transparent 75%)}
+
+.glass{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border-radius:var(--radius)}
+.glass-2{background:rgba(255,255,255,.08);border:1px solid var(--glass-b2);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border-radius:var(--radius)}
+
+.grad-text{background:linear-gradient(120deg,var(--blue) 0%,var(--violet) 30%,var(--cyan) 60%,var(--blue) 100%);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+
+.container{width:100%;max-width:1240px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+.navbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1000;
+  display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+  background:rgba(10,10,18,.68);border:1px solid var(--glass-b);backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 8px 40px rgba(0,0,0,.5);
+  max-width:calc(100vw - 24px);transition:all .3s ease}
+.nav-brand{display:flex;align-items:center;gap:10px;padding:4px 10px 4px 6px;border-radius:999px}
+.nav-brand img{width:32px;height:32px;border-radius:10px;object-fit:cover;background:#0a0a14}
+.nav-brand span{font-weight:800;font-size:14px;letter-spacing:-.02em;white-space:nowrap}
+.nav-links{display:flex;gap:2px;padding:0 4px}
+.nav-links a{padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);transition:all .25s ease;white-space:nowrap}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:15px;
+  background:rgba(255,255,255,.06);border:1px solid var(--glass-b);transition:all .25s ease;position:relative;color:var(--text);flex:0 0 auto}
+.nav-btn:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
+.nav-btn .badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;
+  background:linear-gradient(135deg,#ff453a,#ff6b3a);color:#fff;font-size:10px;font-weight:800;
+  display:grid;place-items:center;box-shadow:0 0 0 2px rgba(10,10,18,.9)}
+.cart-pill{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(110,168,255,.22),rgba(155,108,255,.22));
+  border:1px solid rgba(110,168,255,.45);font-size:13px;font-weight:700;color:#fff;flex:0 0 auto}
+.nav-mobile-toggle{display:none}
+@media(max-width:960px){
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:calc(100% + 8px);left:0;right:0;
+    flex-direction:column;background:rgba(10,10,18,.96);border:1px solid var(--glass-b);
+    border-radius:16px;padding:8px;backdrop-filter:blur(28px)}
+  .nav-links.open a{padding:12px 16px}
+  .nav-mobile-toggle{display:grid}
+  .nav-brand span{display:none}
+}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 60px;position:relative}
+.hero-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;max-width:840px;margin:0 auto}
+.emblem{width:98px;height:98px;border-radius:50%;position:relative;display:grid;place-items:center;
+  background:conic-gradient(from 0deg,var(--blue),var(--violet),var(--cyan),var(--gold),var(--blue));
+  animation:spin 12s linear infinite;padding:3px;box-shadow:0 0 42px rgba(110,168,255,.45)}
+.emblem-inner{width:100%;height:100%;border-radius:50%;background:#0a0a14;display:grid;place-items:center;overflow:hidden;font-size:32px;font-weight:900}
+.emblem-inner img{width:100%;height:100%;object-fit:cover;animation:spinReverse 12s linear infinite}
+.emblem-orbit{position:absolute;inset:-32px;animation:spin 24s linear infinite;pointer-events:none}
+.emblem-orbit span{position:absolute;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+  font-size:11px;font-weight:800;background:rgba(255,255,255,.08);border:1px solid var(--glass-b);backdrop-filter:blur(8px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinReverse{to{transform:rotate(-360deg)}}
+
+.announce-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(255,196,107,.18),rgba(255,69,58,.12));
+  border:1px solid rgba(255,196,107,.35);font-size:13px;font-weight:700;color:#ffd89b;backdrop-filter:blur(12px)}
+.avail-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
+  background:rgba(52,199,89,.1);border:1px solid rgba(52,199,89,.35);font-size:12px;font-weight:700;color:#a8e6b4}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 12px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+
+h1.hero-title{font-size:clamp(38px,6.5vw,78px);font-weight:900;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+.hero-sub{font-size:clamp(15px,1.8vw,19px);color:#b8c0cf;max-width:650px;line-height:1.55}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.btn{padding:14px 26px;border-radius:999px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;
+  transition:all .25s ease;position:relative;overflow:hidden;letter-spacing:-.01em}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;box-shadow:0 8px 30px rgba(110,168,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(110,168,255,.5)}
+.btn-primary::after{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .6s ease}
+.btn-primary:hover::after{left:100%}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--glass-b);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.4)}
+
+.trust-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.trust-pill{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--glass-b);font-size:12px;font-weight:600;color:#c5cddb}
+
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px;width:100%}
+.stat{padding:18px 12px;border-radius:16px;text-align:center;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(20px)}
+.stat-num{font-size:clamp(22px,3vw,32px);font-weight:900;letter-spacing:-.03em;
+  background:linear-gradient(120deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:11px;color:var(--muted);margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:600px){.stats-strip{grid-template-columns:repeat(2,1fr)}}
+
+.marquee{overflow:hidden;margin:36px 0;padding:18px 0;border-top:1px solid var(--glass-b);border-bottom:1px solid var(--glass-b);
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:flex;gap:36px;animation:scroll 28s linear infinite;width:max-content}
+.marquee-track span{font-size:17px;font-weight:800;color:var(--muted);letter-spacing:-.02em;opacity:.75;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+section{position:relative;padding:80px 0;z-index:1}
+.section-head{text-align:center;margin-bottom:44px}
+.eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(110,168,255,.1);
+  border:1px solid rgba(110,168,255,.3);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.section-title{font-size:clamp(28px,4.5vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.05;margin-bottom:12px;text-wrap:balance}
+.section-sub{font-size:16px;color:#b8c0cf;max-width:620px;margin:0 auto;line-height:1.55}
+
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.process-step{padding:26px 22px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-b);
+  backdrop-filter:blur(20px);position:relative;overflow:hidden;transition:all .3s ease}
+.process-step:hover{transform:translateY(-4px);border-color:rgba(110,168,255,.4);box-shadow:0 14px 40px rgba(110,168,255,.15)}
+.step-num{font-size:38px;font-weight:900;letter-spacing:-.04em;
+  background:linear-gradient(135deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:10px}
+.step-title{font-size:16px;font-weight:800;margin-bottom:6px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:820px){.process-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.process-grid{grid-template-columns:1fr}}
+
+.filter-tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);
+  border:1px solid var(--glass-b);margin-bottom:32px;flex-wrap:wrap;justify-content:center}
+.filter-tab{padding:9px 20px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);transition:all .25s ease;white-space:nowrap}
+.filter-tab.active{background:linear-gradient(135deg,rgba(110,168,255,.3),rgba(155,108,255,.3));color:#fff;box-shadow:0 4px 14px rgba(110,168,255,.25)}
+
+.packs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.pack-card{padding:26px 24px;border-radius:22px;background:var(--glass);border:1px solid var(--glass-b);
+  backdrop-filter:blur(22px);position:relative;overflow:hidden;transition:all .3s ease;display:flex;flex-direction:column;gap:14px}
+.pack-card:hover{transform:translateY(-5px);border-color:rgba(155,108,255,.45);box-shadow:0 20px 50px rgba(110,168,255,.18)}
+.pack-badge{position:absolute;top:14px;right:14px;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.pack-badge.best{background:linear-gradient(135deg,#ffc46b,#ff8a3d);color:#1a0f00}
+.pack-badge.pop{background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff}
+.pack-icon{font-size:28px}
+.pack-title{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.pack-desc{font-size:13px;color:var(--muted);line-height:1.5;flex:1}
+.pack-features{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#c5cddb}
+.pack-features li{display:flex;align-items:center;gap:8px;list-style:none}
+.pack-features li::before{content:"✓";color:var(--green);font-weight:800}
+.pack-price{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.pack-price .cur{font-size:14px;color:var(--muted);font-weight:700}
+.pack-price .amt{font-size:28px;font-weight:900;letter-spacing:-.03em;
+  background:linear-gradient(120deg,#f7f9ff,#9bb2d8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pack-add{width:100%;padding:12px;border-radius:999px;font-size:13px;font-weight:800;
+  background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;transition:all .25s ease}
+.pack-add:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(110,168,255,.45)}
+.pack-add.in-cart{background:linear-gradient(135deg,#34c759,#28a745)}
+
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;grid-auto-rows:220px}
+.work-card{position:relative;border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--glass-b);cursor:pointer;transition:all .3s ease}
+.work-card:hover{transform:translateY(-4px) scale(1.01);border-color:rgba(110,168,255,.5);box-shadow:0 20px 50px rgba(110,168,255,.2)}
+.work-card.wide{grid-column:span 2}
+.work-card.large{grid-column:span 2;grid-row:span 2}
+.work-card img,.work-card video{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.work-card:hover img{transform:scale(1.06)}
+.work-overlay{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.85) 100%)}
+.work-title{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.work-cat{font-size:11px;color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.work-tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.work-tag{padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);font-size:10px;font-weight:600}
+@media(max-width:700px){.work-card.wide,.work-card.large{grid-column:span 1;grid-row:span 1}}
+
+.ba-wrap{max-width:840px;margin:0 auto;position:relative;border-radius:24px;overflow:hidden;
+  border:1px solid var(--glass-b);box-shadow:0 30px 80px rgba(0,0,0,.6);user-select:none;touch-action:none}
+.ba-container{position:relative;aspect-ratio:16/10;overflow:hidden}
+.ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-after{clip-path:inset(0 0 0 50%)}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-50%);box-shadow:0 0 20px rgba(255,255,255,.7);pointer-events:none}
+.ba-handle::after{content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:18px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.ba-label{position:absolute;top:16px;padding:6px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:rgba(0,0,0,.7);backdrop-filter:blur(10px)}
+.ba-label.before{left:16px;color:#ffc46b}
+.ba-label.after{right:16px;color:#34c759}
+
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.field input,.field textarea,.field select{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);
+  border:1px solid var(--glass-b);color:#fff;font-size:14px;transition:all .2s ease;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);background:rgba(110,168,255,.08);box-shadow:0 0 0 3px rgba(110,168,255,.15)}
+.field textarea{resize:vertical;min-height:88px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+
+.tracker-box{max-width:720px;margin:0 auto}
+.tracker-input{display:flex;gap:10px}
+.tracker-input input{flex:1;padding:16px 20px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--glass-b);color:#fff;font-size:15px;font-weight:600;outline:none}
+.tracker-input input:focus{border-color:var(--blue)}
+.tracker-input button{padding:0 26px;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--violet));font-weight:800;font-size:14px;color:#fff}
+.tracker-result{margin-top:22px}
+.track-card{padding:24px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(22px)}
+.track-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.track-id{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.track-status{padding:6px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.status-pending{background:rgba(255,196,107,.15);color:#ffc46b;border:1px solid rgba(255,196,107,.35)}
+.status-verified{background:rgba(110,168,255,.15);color:#6ea8ff;border:1px solid rgba(110,168,255,.35)}
+.status-progress{background:rgba(155,108,255,.15);color:#9b6cff;border:1px solid rgba(155,108,255,.35)}
+.status-revision{background:rgba(255,138,61,.15);color:#ff9d5c;border:1px solid rgba(255,138,61,.35)}
+.status-delivered{background:rgba(52,199,89,.15);color:#34c759;border:1px solid rgba(52,199,89,.35)}
+.status-cancelled{background:rgba(255,69,58,.15);color:#ff6b5e;border:1px solid rgba(255,69,58,.35)}
+.track-progress{margin:18px 0}
+.progress-steps{display:flex;justify-content:space-between;position:relative;margin-bottom:10px}
+.progress-steps::before{content:"";position:absolute;top:11px;left:11px;right:11px;height:2px;background:rgba(255,255,255,.12)}
+.progress-fill{position:absolute;top:11px;left:11px;height:2px;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .6s ease}
+.progress-step{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:1}
+.progress-dot{width:22px;height:22px;border-radius:50%;background:#1a1d2e;border:2px solid rgba(255,255,255,.15);display:grid;place-items:center;font-size:10px;color:var(--muted)}
+.progress-step.done .progress-dot{background:linear-gradient(135deg,var(--blue),var(--violet));border-color:transparent;color:#fff}
+.progress-step span{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.progress-step.done span{color:#fff}
+
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.review-card{padding:22px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(20px)}
+.review-stars{color:#ffc46b;font-size:14px;letter-spacing:2px;margin-bottom:10px}
+.review-text{font-size:14px;color:#d5dbe6;line-height:1.6;margin-bottom:14px}
+.review-author{display:flex;align-items:center;gap:10px}
+.review-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-weight:900;font-size:15px;color:#fff}
+.review-name{font-size:13px;font-weight:800}
+.review-role{font-size:11px;color:var(--muted)}
+
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{border-radius:16px;background:var(--glass);border:1px solid var(--glass-b);overflow:hidden;backdrop-filter:blur(20px)}
+.faq-q{width:100%;padding:18px 22px;text-align:left;font-size:15px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff}
+.faq-q::after{content:"+";font-size:20px;font-weight:400;color:var(--blue);transition:transform .3s ease}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a-inner{padding:0 22px 18px;font-size:14px;color:#b8c0cf;line-height:1.6}
+
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.trust-card{padding:26px;border-radius:20px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(20px);text-align:center}
+.trust-icon{font-size:32px;margin-bottom:12px}
+.trust-title{font-size:15px;font-weight:800;margin-bottom:6px}
+.trust-desc{font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:700px){.trust-grid{grid-template-columns:1fr}}
+
+footer{padding:60px 0 40px;border-top:1px solid var(--glass-b);margin-top:60px;position:relative;z-index:1}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:40px}
+.footer-brand{display:flex;flex-direction:column;gap:12px}
+.footer-brand h3{font-size:19px;font-weight:900;letter-spacing:-.02em}
+.footer-brand p{font-size:13px;color:var(--muted);line-height:1.6;max-width:320px}
+.footer-col h4{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;color:#c5cddb;padding:5px 0;transition:color .2s ease}
+.footer-col a:hover{color:var(--blue)}
+.footer-bottom{padding-top:24px;border-top:1px solid var(--glass-b);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+#waFloat{position:fixed;bottom:24px;right:24px;z-index:900;width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#128C7E);display:grid;place-items:center;font-size:26px;
+  box-shadow:0 8px 30px rgba(37,211,102,.5);animation:pulseWa 2s ease-in-out infinite;color:#fff}
+@keyframes pulseWa{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+#backTop{position:fixed;bottom:24px;left:24px;z-index:900;width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid var(--glass-b);display:grid;place-items:center;font-size:18px;
+  opacity:0;pointer-events:none;transition:all .3s ease;backdrop-filter:blur(20px)}
+#backTop.show{opacity:1;pointer-events:auto}
+#backTop:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+
+.overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(480px,100vw);z-index:2001;background:rgba(12,14,22,.97);
+  border-left:1px solid var(--glass-b);backdrop-filter:blur(30px);transform:translateX(100%);
+  transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:22px;border-bottom:1px solid var(--glass-b);display:flex;justify-content:space-between;align-items:center}
+.drawer-head h3{font-size:18px;font-weight:900;letter-spacing:-.02em}
+.drawer-close{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:16px}
+.drawer-body{flex:1;overflow-y:auto;padding:20px}
+
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.94);z-index:2001;
+  width:min(560px,calc(100vw - 32px));max-height:88vh;overflow-y:auto;background:rgba(14,16,24,.98);
+  border:1px solid var(--glass-b);border-radius:24px;backdrop-filter:blur(30px);
+  opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.22,1,.36,1)}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.modal-head{padding:22px;border-bottom:1px solid var(--glass-b);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:18px;font-weight:900}
+.modal-body{padding:22px}
+
+.cart-item{display:flex;gap:14px;padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--glass-b);margin-bottom:10px}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-title{font-size:14px;font-weight:800;margin-bottom:4px}
+.cart-item-price{font-size:13px;color:var(--cyan);font-weight:700}
+.cart-qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.cart-qty button{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.1);font-weight:800}
+.cart-remove{font-size:11px;color:var(--red);font-weight:700;margin-top:6px}
+
+.checkout-steps{display:flex;gap:8px;margin-bottom:20px;padding:0 22px;padding-top:20px}
+.step-indicator{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .3s ease}
+.step-indicator.active{background:linear-gradient(90deg,var(--blue),var(--violet))}
+.upi-box{padding:20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--glass-b);text-align:center;margin:16px 0}
+.upi-id{font-family:"SF Mono",monospace;font-size:20px;font-weight:800;letter-spacing:.02em;color:var(--cyan);
+  padding:10px;background:rgba(34,211,238,.08);border-radius:10px;margin:10px 0;word-break:break-all;cursor:pointer}
+#qrcode{margin:16px auto;width:200px;height:200px;background:#fff;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center}
+#qrcode img{width:100%;height:100%;object-fit:contain}
+
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);z-index:9999;
+  padding:14px 24px;border-radius:999px;background:rgba(20,22,32,.98);border:1px solid var(--glass-b);
+  backdrop-filter:blur(20px);font-size:14px;font-weight:700;opacity:0;transition:all .35s ease;pointer-events:none;
+  box-shadow:0 12px 40px rgba(0,0,0,.6);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+#adminPanel{position:fixed;inset:0;z-index:3000;background:rgba(5,5,12,.98);display:none;flex-direction:column}
+#adminPanel.open{display:flex}
+.admin-header{padding:16px 20px;border-bottom:1px solid var(--glass-b);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-header h2{font-size:17px;font-weight:900;letter-spacing:-.02em}
+.admin-body{flex:1;display:flex;overflow:hidden;min-height:0}
+.admin-sidebar{width:220px;border-right:1px solid var(--glass-b);padding:16px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.admin-tab{padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;color:var(--muted);text-align:left;display:flex;align-items:center;gap:10px;transition:all .2s ease}
+.admin-tab:hover{background:rgba(255,255,255,.06);color:#fff}
+.admin-tab.active{background:linear-gradient(135deg,rgba(110,168,255,.22),rgba(155,108,255,.22));color:#fff;box-shadow:inset 0 0 0 1px rgba(110,168,255,.4)}
+.admin-main{flex:1;overflow-y:auto;padding:24px;-webkit-overflow-scrolling:touch}
+.admin-card{padding:20px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-b);margin-bottom:16px}
+.admin-card h3{font-size:15px;font-weight:800;margin-bottom:14px;letter-spacing:-.02em}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.kpi{padding:18px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-b)}
+.kpi-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.kpi-value{font-size:26px;font-weight:900;margin-top:6px;letter-spacing:-.03em;
+  background:linear-gradient(120deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th{text-align:left;padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--glass-b);font-weight:800}
+.admin-table td{padding:12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
+.admin-table tr:hover td{background:rgba(255,255,255,.03)}
+.admin-btn{padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid var(--glass-b);color:#fff;transition:all .2s ease;display:inline-flex;align-items:center;gap:6px}
+.admin-btn:hover{background:rgba(255,255,255,.15)}
+.admin-btn.primary{background:linear-gradient(135deg,var(--blue),var(--violet));border-color:transparent}
+.admin-btn.danger{background:rgba(255,69,58,.15);border-color:rgba(255,69,58,.4);color:#ff6b5e}
+.admin-btn.success{background:rgba(52,199,89,.15);border-color:rgba(52,199,89,.4);color:#34c759}
+.admin-input,.admin-select,.admin-textarea{width:100%;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--glass-b);color:#fff;font-size:13px;outline:none}
+.admin-input:focus,.admin-select:focus,.admin-textarea:focus{border-color:var(--blue)}
+.admin-textarea{resize:vertical;min-height:70px}
+.admin-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.admin-close{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:16px}
+.field-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;display:block;margin-bottom:5px}
+@media(max-width:800px){
+  .admin-sidebar{width:58px;padding:12px 6px}
+  .admin-tab span.label{display:none}
+  .admin-tab{justify-content:center;padding:12px 8px}
+  .admin-main{padding:16px}
+}
+
+.notif-item{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--glass-b);margin-bottom:10px;position:relative}
+.notif-item.unread{border-color:rgba(110,168,255,.5);background:rgba(110,168,255,.08)}
+.notif-item.unread::before{content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.notif-title{font-size:13px;font-weight:800;margin-bottom:4px;padding-right:20px}
+.notif-msg{font-size:12px;color:var(--muted);line-height:1.5}
+.notif-time{font-size:10px;color:var(--dim);margin-top:6px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+
+#lightbox{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:20px}
+#lightbox.open{display:flex}
+.lightbox-content{max-width:90vw;max-height:85vh;border-radius:18px;overflow:hidden;position:relative}
+.lightbox-content img,.lightbox-content video{max-width:90vw;max-height:80vh;object-fit:contain}
+.lightbox-close{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:20px;z-index:2;backdrop-filter:blur(10px)}
+.lightbox-info{position:absolute;bottom:16px;left:16px;right:16px;padding:16px;border-radius:14px;background:rgba(0,0,0,.78);backdrop-filter:blur(20px)}
+.lightbox-info h4{font-size:16px;font-weight:800;margin-bottom:4px}
+.lightbox-info p{font-size:13px;color:var(--muted);margin-bottom:10px}
+
+@media(hover:hover) and (pointer:fine){
+  body{cursor:none}
+  a,button,input,textarea,select,.work-card,.pack-card{cursor:none}
+  #cursor{position:fixed;width:28px;height:28px;border:2px solid rgba(110,168,255,.7);border-radius:50%;
+    pointer-events:none;z-index:9998;transition:transform .15s ease,background .15s ease;transform:translate(-50%,-50%)}
+  #cursor.hover{transform:translate(-50%,-50%) scale(1.6);background:rgba(110,168,255,.15)}
+}
+
+.hidden{display:none!important}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="scrollProgress"></div>
+<div id="ambientOrbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="grid-overlay"></div>
+<canvas id="bg3d"></canvas>
+<div id="cursor"></div>
+
+<nav class="navbar" id="navbar">
+  <a href="#top" class="nav-brand">
+    <img id="navLogoImg" src="./media/logo_1798304062598.png" alt="Krishna Graphic Designing">
+    <span id="navBrandText">Krishna Graphic Designing</span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#packs">Packs</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#tracker">Track</a>
+    <a href="#quote">Quote</a>
+  </div>
+  <button class="nav-btn nav-mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  <button class="nav-btn" id="soundToggle" title="Toggle sound">🔇</button>
+  <button class="nav-btn" id="notifBtn" title="Notifications">🔔<span class="badge hidden" id="notifBadge">0</span></button>
+  <button class="nav-btn" id="shareBtn" title="Share portfolio">📤</button>
+  <button class="cart-pill" id="cartBtn" style="display:none">🛒 <span id="cartCount">0</span></button>
+  <button class="nav-btn" id="adminBtn" title="Admin Control Center">🔒<span class="badge hidden" id="adminBadge">0</span></button>
+</nav>
+
+<main id="sectionsContainer">
+  <section class="hero" id="top" data-sec="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="emblem">
+          <div class="emblem-inner"><img id="heroLogoImg" src="./media/logo_1798304062598.png" alt="K"></div>
+          <div class="emblem-orbit">
+            <span style="top:0;left:50%;transform:translateX(-50%)">Pr</span>
+            <span style="top:50%;right:0;transform:translateY(-50%)">Ae</span>
+            <span style="bottom:0;left:50%;transform:translateX(-50%)">Ps</span>
+            <span style="top:50%;left:0;transform:translateY(-50%)">Ai</span>
+            <span style="top:14%;right:14%">Fi</span>
+            <span style="bottom:14%;left:14%">Cc</span>
+          </div>
+        </div>
+        <div class="announce-pill" id="announcePill">🔥 Use Code <strong>FIRST15</strong> for 15% Off Your First Order</div>
+        <div class="avail-badge"><span class="pulse-dot"></span> <span id="availText">Available for Projects • Only 2 Slots Left This Week</span></div>
+        <h1 class="hero-title" id="heroHeadline">Edits. Design. Web. <span class="grad-text">Crafted Like Magic.</span></h1>
+        <p class="hero-sub" id="heroSubtitle">Krishna Verma — Video Editor, Graphic Designer & Web Designer. High-impact reels, viral thumbnails, brand identities and conversion-focused websites, delivered with Apple-grade polish.</p>
+        <div class="hero-ctas">
+          <a href="#packs" class="btn btn-primary">🚀 Explore Packs</a>
+          <a id="heroWaBtn" href="https://wa.me/917393949755" target="_blank" rel="noopener" class="btn btn-wa">💬 Chat on WhatsApp</a>
+          <a href="#work" class="btn btn-ghost">🎨 View Work</a>
+        </div>
+        <div class="trust-pills">
+          <div class="trust-pill">⚡ 24h Delivery</div>
+          <div class="trust-pill">🎯 2 Free Revisions</div>
+          <div class="trust-pill">💎 100% Direct UPI</div>
+          <div class="trust-pill">⭐ 4.9/5 Rated</div>
+        </div>
+        <div class="stats-strip">
+          <div class="stat"><div class="stat-num" data-count="150" data-suffix="+">0</div><div class="stat-label">Projects</div></div>
+          <div class="stat"><div class="stat-num" data-count="4.9" data-dec="1">0</div><div class="stat-label">Rating</div></div>
+          <div class="stat"><div class="stat-num" data-count="2">0</div><div class="stat-label">Free Revisions</div></div>
+          <div class="stat"><div class="stat-num" data-count="100" data-suffix="%">0</div><div class="stat-label">Direct UPI</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section id="process" data-sec="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">How It Works</div>
+        <h2 class="section-title">From Order to Delivery in <span class="grad-text">4 Simple Steps</span></h2>
+        <p class="section-sub">Zero friction. Direct UPI. Real human support from Krishna.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal"><div class="step-num">01</div><div class="step-title">Pick Pack or Custom Quote</div><div class="step-desc">Choose a ready-made pack or send us a custom brief. We confirm the scope instantly.</div></div>
+        <div class="process-step reveal"><div class="step-num">02</div><div class="step-title">Direct UPI Pay</div><div class="step-desc">Scan QR or use UPI ID <strong id="processUpiText">7393949755fam</strong>. Share the 12-digit UTR after payment.</div></div>
+        <div class="process-step reveal"><div class="step-num">03</div><div class="step-title">Share Raw Clips / Brief</div><div class="step-desc">Drop your raw footage, references, or design notes via WhatsApp or Drive link.</div></div>
+        <div class="process-step reveal"><div class="step-num">04</div><div class="step-title">Fast Delivery + 2 Free Revisions</div><div class="step-desc">Get the first cut within 24–72 hours, plus 2 free revisions to nail it.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packs" data-sec="packs">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Services & Packs</div>
+        <h2 class="section-title">Studio-Grade Work, <span class="grad-text">Transparent Pricing</span></h2>
+        <p class="section-sub">Core packs across Video, Design & Web. Add-ons available at checkout.</p>
+      </div>
+      <div style="text-align:center">
+        <div class="filter-tabs" id="packFilters">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="video">🎬 Video</button>
+          <button class="filter-tab" data-filter="design">🎨 Design</button>
+          <button class="filter-tab" data-filter="web">🌐 Web</button>
+        </div>
+      </div>
+      <div class="packs-grid" id="packsGrid"></div>
+    </div>
+  </section>
+
+  <section id="work" data-sec="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Recent Work</div>
+        <h2 class="section-title">Built to <span class="grad-text">Stop the Scroll</span></h2>
+        <p class="section-sub">A bento showcase of reels, thumbnails, brand identities and websites.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:28px">
+        <input id="workSearch" type="text" placeholder="🔍 Search projects..." style="padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--glass-b);color:#fff;font-size:14px;outline:none;min-width:220px">
+        <div class="filter-tabs" id="workFilters" style="margin-bottom:0">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="video">Video</button>
+          <button class="filter-tab" data-filter="design">Design</button>
+          <button class="filter-tab" data-filter="web">Web</button>
+        </div>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+    </div>
+  </section>
+
+  <section id="beforeAfterSection" data-sec="beforeAfter">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Transformation</div>
+        <h2 class="section-title">Before <span class="grad-text">→</span> After</h2>
+        <p class="section-sub">Drag the slider to see Krishna's color grading magic.</p>
+      </div>
+      <div class="ba-wrap reveal" id="baWrap">
+        <div class="ba-container">
+          <img class="ba-img ba-before" id="baBeforeImg" src="./media/ba_before_1798311221708.jpg" alt="Raw Before">
+          <img class="ba-img ba-after" id="baAfterImg" src="./media/ba_after_1798311228505.jpg" alt="Final Grade After">
+          <div class="ba-label before">Raw / Before</div>
+          <div class="ba-label after">Krishna Final</div>
+          <div class="ba-handle" id="baHandle"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="customSectionsWrap"></div>
+
+  <section id="quote" data-sec="quote">
+    <div class="container" style="max-width:760px">
+      <div class="section-head reveal">
+        <div class="eyebrow">Custom Quote</div>
+        <h2 class="section-title">Got a <span class="grad-text">Custom Idea?</span></h2>
+        <p class="section-sub">Tell Krishna about your project and get a tailored quote within hours.</p>
+      </div>
+      <div class="glass reveal" style="padding:28px">
+        <form id="quoteForm" class="form-grid">
+          <div class="field"><label>Full Name</label><input required name="name" placeholder="Your name"></div>
+          <div class="field"><label>WhatsApp / Phone</label><input required name="phone" placeholder="+91..." type="tel"></div>
+          <div class="field full"><label>Email</label><input required name="email" placeholder="you@email.com" type="email"></div>
+          <div class="field"><label>Project Type</label>
+            <select name="projectType">
+              <option>Video Edit (Reel / Montage)</option><option>Logo / Brand Identity</option>
+              <option>Thumbnail / Social Post</option><option>Website / Landing Page</option>
+              <option>E-Commerce Store</option><option>Full Brand Package</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label>Budget Range</label>
+            <select name="budget">
+              <option>Under ₹500</option><option>₹500 – ₹1,500</option>
+              <option>₹1,500 – ₹3,500</option><option>₹3,500 – ₹10,000</option><option>₹10,000+</option>
+            </select>
+          </div>
+          <div class="field full"><label>Reference / Drive Link</label><input name="reference" placeholder="Google Drive / YouTube / Instagram link"></div>
+          <div class="field full"><label>Project Brief</label><textarea required name="brief" placeholder="Describe your vision, style, references..."></textarea></div>
+          <div class="field full"><button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">📩 Send Custom Quote Request</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="tracker" data-sec="tracker">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Order Tracking</div>
+        <h2 class="section-title">Track Your <span class="grad-text">#KGD Order</span></h2>
+        <p class="section-sub">Enter your Order ID to see live progress, delivery links, invoice, and request revisions.</p>
+      </div>
+      <div class="tracker-box reveal">
+        <div class="tracker-input">
+          <input id="trackInput" placeholder="#KGD-XXXX" maxlength="20">
+          <button type="button" onclick="trackOrder()">Track</button>
+        </div>
+        <div class="tracker-result" id="trackerResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" data-sec="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Client Love</div>
+        <h2 class="section-title">Trusted by <span class="grad-text">Creators & Founders</span></h2>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-card reveal"><div class="trust-icon">⚡</div><div class="trust-title">24h Express Delivery</div><div class="trust-desc">Fast turnarounds for urgent projects — add Express Add-on.</div></div>
+        <div class="trust-card reveal"><div class="trust-icon">🔁</div><div class="trust-title">2 Free Revisions</div><div class="trust-desc">Every order includes 2 free revisions to nail your vision.</div></div>
+        <div class="trust-card reveal"><div class="trust-icon">💎</div><div class="trust-title">Zero Watermarks</div><div class="trust-desc">Clean, production-ready files. No watermark, ever.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" data-sec="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">FAQ</div>
+        <h2 class="section-title">Questions? <span class="grad-text">Answered.</span></h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3 id="footerBrandTitle">Krishna Graphic Designing</h3>
+        <p id="footerBrandDesc">Video Editing, Graphic Design & Web Design studio by Krishna Verma. Edits. Design. Web. Crafted Like Magic.</p>
+        <div style="display:flex;gap:12px;margin-top:6px">
+          <a id="footerWaLink" href="https://wa.me/917393949755" target="_blank" rel="noopener" style="font-size:20px">💬</a>
+          <a id="footerInstaLink" href="https://www.instagram.com/krishna_graphic_desinger" target="_blank" rel="noopener" style="font-size:20px">📸</a>
+          <a id="footerKrivexaLink" href="https://krivexa.lovable.app/" target="_blank" rel="noopener" style="font-size:20px">🌐</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Services</h4>
+        <a href="#packs">Video Editing</a><a href="#packs">Graphic Design</a>
+        <a href="#packs">Web Design</a><a href="#packs">Brand Identity</a>
+      </div>
+      <div class="footer-col"><h4>Company</h4>
+        <a href="#work">Portfolio</a><a href="#process">Process</a>
+        <a href="#reviews">Reviews</a><a href="#quote">Custom Quote</a>
+      </div>
+      <div class="footer-col"><h4>Legal</h4>
+        <a href="#" onclick="openLegal('terms');return false">Terms</a>
+        <a href="#" onclick="openLegal('privacy');return false">Privacy</a>
+        <a href="#" onclick="openLegal('policy');return false">Revision Policy</a>
+        <a href="#tracker">Track Order</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="year"></span> <span id="footerCopyName">Krishna Graphic Designing</span>. All rights reserved.</div>
+      <div>Made with 💙 by <span id="footerOwnerName">Krishna Verma</span> · <a id="footerKrivexaBottom" href="https://krivexa.lovable.app/" target="_blank" rel="noopener">Krivexa</a></div>
+    </div>
+  </div>
+</footer>
+
+<a id="waFloat" href="https://wa.me/917393949755?text=Hi%20Krishna!%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" title="WhatsApp Krishna">💬</a>
+<button id="backTop" title="Back to top">↑</button>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h3>🛒 Your Cart</h3><button class="drawer-close" onclick="closeDrawer('cartDrawer')">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+</div>
+
+<div class="drawer" id="notifDrawer">
+  <div class="drawer-head"><h3>🔔 Notifications</h3><button class="drawer-close" onclick="closeDrawer('notifDrawer')">✕</button></div>
+  <div class="drawer-body" id="notifBody"></div>
+</div>
+
+<div class="modal" id="checkoutModal">
+  <div class="checkout-steps">
+    <div class="step-indicator active" data-step="1"></div>
+    <div class="step-indicator" data-step="2"></div>
+    <div class="step-indicator" data-step="3"></div>
+  </div>
+  <div class="modal-head">
+    <h3 id="checkoutTitle">Checkout — Step 1 of 3</h3>
+    <button class="drawer-close" onclick="closeCheckout()">✕</button>
+  </div>
+  <div class="modal-body" id="checkoutBody"></div>
+</div>
+
+<div class="modal" id="legalModal">
+  <div class="modal-head"><h3 id="legalTitle">Legal</h3><button class="drawer-close" onclick="closeModal('legalModal')">✕</button></div>
+  <div class="modal-body" id="legalBody"></div>
+</div>
+
+<div class="modal" id="adminLoginModal" style="max-width:420px">
+  <div class="modal-head"><h3>🔒 Owner Access</h3><button class="drawer-close" onclick="closeModal('adminLoginModal')">✕</button></div>
+  <div class="modal-body">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Enter Admin Password to open Krishna Graphic Designing Control Center.</p>
+    <form onsubmit="adminLoginSubmit(event)">
+      <input class="admin-input" id="adminLoginPw" type="password" placeholder="Admin Password" autocomplete="current-password" required style="margin-bottom:12px">
+      <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Unlock Admin Panel</button>
+    </form>
+  </div>
+</div>
+
+<div id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div class="lightbox-content" id="lightboxContent"></div>
+</div>
+
+<div id="adminPanel">
+  <div class="admin-header">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2>🔒 Admin Control Center</h2>
+      <span id="adminSyncBadge" style="font-size:11px;color:var(--cyan);padding:4px 10px;border-radius:999px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3)">Connected</span>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="admin-btn" onclick="refreshAdminData()">↻ Refresh</button>
+      <button class="admin-btn danger" onclick="adminLogout()">Logout</button>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-sidebar">
+      <button class="admin-tab active" data-tab="overview">📊 <span class="label">Overview</span></button>
+      <button class="admin-tab" data-tab="crm">👥 <span class="label">CRM & Leads</span></button>
+      <button class="admin-tab" data-tab="sections">🧩 <span class="label">Sections</span></button>
+      <button class="admin-tab" data-tab="media">🖼️ <span class="label">Media</span></button>
+      <button class="admin-tab" data-tab="packs">📦 <span class="label">Packs</span></button>
+      <button class="admin-tab" data-tab="content">📝 <span class="label">Content</span></button>
+      <button class="admin-tab" data-tab="brand">🎨 <span class="label">Brand</span></button>
+      <button class="admin-tab" data-tab="settings">⚙️ <span class="label">Settings</span></button>
+    </div>
+    <div class="admin-main" id="adminMain"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const API_BASE = (location.hostname.endsWith('.embarko.app') || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? '/api'
+  : 'https://krishna-graphic-designing.embarko.app/api';
+
+const DEFAULT_CFG = {
+  brand:'Krishna Graphic Designing', owner:'Krishna Verma',
+  headline:'Edits. Design. Web. Crafted Like Magic.',
+  subtitle:'Krishna Verma — Video Editor, Graphic Designer & Web Designer. High-impact reels, viral thumbnails, brand identities and conversion-focused websites, delivered with Apple-grade polish.',
+  availability:'Available for Projects • Only 2 Slots Left This Week',
+  announcementEnabled:true, announcementText:'🔥 Use Code FIRST15 for 15% Off Your First Order',
+  wa:'917393949755', waDisplay:'7393949755', upi:'7393949755fam',
+  email:'krishnavermabusiness01@gmail.com',
+  insta:'https://www.instagram.com/krishna_graphic_desinger',
+  krivexa:'https://krivexa.lovable.app/',
+  promoCode:'FIRST15',
+  logoUrl:'./media/logo_1798304062598.png',
+  beforeUrl:'./media/ba_before_1798311221708.jpg',
+  afterUrl:'./media/ba_after_1798311228505.jpg',
+  primaryColor:'#6ea8ff', accentColor:'#9b6cff'
+};
+
+const DEFAULT_PACKS = [
+  {id:'p1', category:'video', icon:'⚡', title:'Velocity Reel', desc:'High-energy short-form reel with kinetic captions, beat-sync cuts & audio polish.', price:299, features:['30–45 sec reel','Beat-synced editing','Captions + SFX','2 Free Revisions'], badge:'pop'},
+  {id:'p2', category:'video', icon:'🎮', title:'Gaming Montage', desc:'Cinematic gaming highlight with dramatic transitions & color grading.', price:399, features:['60 sec montage','Cinematic transitions','Color grading','2 Free Revisions'], badge:''},
+  {id:'p3', category:'video', icon:'🎬', title:'Brand Video', desc:'Polished brand promo with motion graphics, logo reveal & music sync.', price:599, features:['Up to 90 sec','Motion graphics','Logo animation','2 Free Revisions'], badge:'best'},
+  {id:'p4', category:'design', icon:'🔥', title:'Viral Thumbnail', desc:'High-CTR YouTube/gaming thumbnail with bold typography & dramatic lighting.', price:199, features:['1 custom thumbnail','HD 1280×720','2 Free Revisions','Source file add-on'], badge:'pop'},
+  {id:'p5', category:'design', icon:'✨', title:'Minimalist Logo', desc:'Clean vector logo with wordmark, icon, and light/dark variants.', price:399, features:['Logo + wordmark','SVG + PNG exports','2 variations','2 Free Revisions'], badge:''},
+  {id:'p6', category:'design', icon:'📱', title:'Social Media 5-Pack', desc:'5 cohesive Instagram/carousel posts tailored to your brand voice.', price:799, features:['5 posts','Story + feed formats','Brand-matched colors','2 Free Revisions'], badge:''},
+  {id:'p7', category:'web', icon:'🌐', title:'Business Landing Page', desc:'Conversion-focused single-page site with animations and contact form.', price:1999, features:['Responsive single page','Animations + scroll effects','Contact form','1 month support'], badge:'pop'},
+  {id:'p8', category:'web', icon:'🎮', title:'Gaming / Esports Site', desc:'Dark neon gaming site with leaderboard, team roster & match schedule.', price:2599, features:['Multi-section site','Neon UI design','Responsive','1 month support'], badge:''},
+  {id:'p9', category:'web', icon:'🛍️', title:'Full E-Commerce', desc:'Complete store with product grid, cart, and UPI checkout integration.', price:3599, features:['Product catalog','Cart + checkout','UPI integration','2 months support'], badge:'best'}
+];
+
+const DEFAULT_MEDIA = [
+  {id:'m1', type:'video', title:'Velocity Slow-Mo Reel', category:'video', src:'./media/m_1798369414794_6037_1798369913319.mp4', span:'normal', desc:'Beat-synced reel with slow-mo drops and kinetic type.'},
+  {id:'m2', type:'video', title:'Apex Gaming Montage', category:'video', src:'./media/def-reel-2_1798369600956.mp4', span:'wide', desc:'Cinematic gaming highlight reel.'},
+  {id:'m3', type:'image', title:'Viral Gaming Thumbnail', category:'design', src:'./media/def-thumb-1_1798312360980.png', span:'normal', desc:'High-CTR thumbnail with dramatic lighting.'},
+  {id:'m4', type:'image', title:'Aurora Brand Identity', category:'design', src:'./media/def-brand-1_1798312394119.png', span:'normal', desc:'Minimalist logo + brand system.'},
+  {id:'m5', type:'image', title:'Luxe E-Commerce Store', category:'web', src:'./media/def-web-1_1798310619433.png', span:'large', desc:'Full e-commerce storefront with UPI checkout.'},
+  {id:'m6', type:'image', title:'Creator Portfolio Site', category:'web', src:'./media/def-web-2_1798312431287.png', span:'normal', desc:'Personal portfolio for content creators.'},
+  {id:'m7', type:'image', title:'Social Media Campaign', category:'design', src:'./media/def-social-1_1798312465009.png', span:'normal', desc:'Cohesive 5-post social campaign.'}
+];
+
+const DEFAULT_REVIEWS = [
+  {id:'r1', name:'Aarav Sharma', role:'YouTuber', text:'Krishna delivered my gaming montage in 18 hours and it blew my audience away. The color grading is next level.', rating:5},
+  {id:'r2', name:'Priya Mehta', role:'Boutique Owner', text:'The e-commerce site Krishna built doubled my orders. Direct UPI checkout was super smooth.', rating:5},
+  {id:'r3', name:'Rohan Kapoor', role:'Esports Team Captain', text:'Our esports site looks like a pro league. Krishna nailed the neon aesthetic.', rating:5},
+  {id:'r4', name:'Ananya Verma', role:'Fitness Creator', text:'The reel pack was insane. 2 revisions and it was perfect. Worth every rupee.', rating:5}
+];
+
+const DEFAULT_FAQS = [
+  {id:'f1', q:'How do I pay?', a:'Direct UPI to 7393949755fam. Scan the QR at checkout or copy the UPI ID. Share the 12-digit UTR to confirm.'},
+  {id:'f2', q:'How fast is delivery?', a:'Standard is 24–72 hours depending on the pack. Add the Express 12h add-on for urgent work.'},
+  {id:'f3', q:'Do I get revisions?', a:'Every order includes 2 free revisions. Extra revisions can be added at checkout for ₹49.'},
+  {id:'f4', q:'What if I need something custom?', a:'Use the Custom Quote form. Krishna will send a tailored quote within hours.'},
+  {id:'f5', q:'Do you watermark previews?', a:'Never. All delivered files are clean, watermark-free production files.'}
+];
+
+const DEFAULT_LEGAL = {
+  terms:{title:'Terms of Service', body:'<p>By placing an order with Krishna Graphic Designing, you agree to these terms. All work is custom and delivered digitally. Payment is via direct UPI. Orders are confirmed once the 12-digit UTR is verified.</p>'},
+  privacy:{title:'Privacy Policy', body:'<p>Your data (name, WhatsApp, email, brief) is only used to deliver your order and for direct communication. We never sell your data.</p>'},
+  policy:{title:'Revision & Refund Policy', body:'<p>Every order includes 2 free revisions. Additional revisions are ₹49 each. Refunds are not available once work has begun, but we will always work to make it right.</p>'}
+};
+
+const state = {
+  brand: {...DEFAULT_CFG},
+  legal: JSON.parse(JSON.stringify(DEFAULT_LEGAL)),
+  layout: {order:['hero','process','packs','work','beforeAfter','quote','tracker','reviews','faq'], visibility:{hero:true,process:true,packs:true,work:true,beforeAfter:true,quote:true,tracker:true,reviews:true,faq:true}},
+  cart: JSON.parse(localStorage.getItem('kgd_cart')||'[]'),
+  promos: [{code:'FIRST15', type:'percent', value:15, active:true, uses:0}],
+  addons: [{id:'a1', name:'Express 12h Delivery', price:99, active:1}, {id:'a2', name:'Source Files', price:79, active:1}, {id:'a3', name:'Extra Revision', price:49, active:1}],
+  packs: DEFAULT_PACKS,
+  media: DEFAULT_MEDIA,
+  reviews: DEFAULT_REVIEWS,
+  faqs: DEFAULT_FAQS,
+  customSections: [],
+  orders: JSON.parse(localStorage.getItem('kgd_orders')||'[]'),
+  inquiries: JSON.parse(localStorage.getItem('kgd_inquiries')||'[]'),
+  customers: [],
+  notifications: JSON.parse(localStorage.getItem('kgd_notifs')||'[]'),
+  adminNotifications: [],
+  emailLogs: [],
+  auditLogs: [],
+  emailConfig: {ownerEmail: DEFAULT_CFG.email, smtpHost:'smtp.gmail.com', smtpPort:587, smtpUser:DEFAULT_CFG.email, hasSmtpPass:false, hasWeb3formsKey:false, webhookUrl:''},
+  notifRead: JSON.parse(localStorage.getItem('kgd_notifRead')||'[]'),
+  soundOn: JSON.parse(localStorage.getItem('kgd_sound')||'false'),
+  adminToken: sessionStorage.getItem('kgd_admin_token')||'',
+  activeAdminTab: 'overview',
+  checkoutStep: 1,
+  checkoutData: {}
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const uid = () => Math.random().toString(36).slice(2,10);
+const now = () => new Date().toISOString();
+const mediaSrc = s => {
+  if (!s) return '';
+  if (s.startsWith('./media/') && location.hostname.endsWith('.embarko.app')) {
+    return 'https://krishnaverm-crypto.github.io/krishna-graphics-designer/' + s.slice(2);
+  }
+  return s;
+};
+const toast = (msg, type='info') => {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.style.borderColor = type==='error'?'rgba(255,69,58,.5)':type==='success'?'rgba(52,199,89,.5)':'rgba(255,255,255,.2)';
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 3200);
+};
+
+async function api(path, opts={}) {
+  try {
+    const headers = {'Content-Type':'application/json', ...(opts.headers||{})};
+    if (state.adminToken) headers['X-Admin-Token'] = state.adminToken;
+    const r = await fetch(API_BASE + path, {...opts, headers});
+    const data = await r.json().catch(()=>null);
+    if (!r.ok) return {__error:true, status:r.status, ...(data||{})};
+    return data;
+  } catch(e) {
+    return null;
+  }
+}
+
+async function sendFormSubmitFallback(subject, payload) {
+  const email = state.brand.email || 'krishnavermabusiness01@gmail.com';
+  try {
+    await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(email), {
+      method: 'POST',
+      headers: {'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({_subject: subject, _template: 'table', ...payload})
+    });
+  } catch {}
+}
+
+let audioCtx = null;
+function beep(freq=880, dur=0.06, type='sine', vol=0.05) {
+  if (!state.soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq; g.gain.value = vol;
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch {}
+}
+
+/* ============ 3D BACKGROUND ============ */
+let bgPaused = false;
+function init3D() {
+  const canvas = $('#bg3d');
+  if (!canvas) return;
+  const isMobile = window.matchMedia('(max-width:768px)').matches;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({canvas, antialias:!isMobile, alpha:true, powerPreference:'high-performance'});
+  } catch { return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, isMobile?1.15:1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x050508, 0.035);
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+  camera.position.set(0, 0, 14);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+  const l1 = new THREE.PointLight(0x00f2fe, 3, 60); l1.position.set(8,8,8); scene.add(l1);
+  const l2 = new THREE.PointLight(0x7f00ff, 3, 60); l2.position.set(-8,-5,4); scene.add(l2);
+  const l3 = new THREE.PointLight(0x10b981, 1.5, 40); l3.position.set(0,6,-6); scene.add(l3);
+
+  const glassMat = new THREE.MeshPhysicalMaterial({
+    color:0x88b4ff, roughness:0.12, metalness:0.35, clearcoat:1, clearcoatRoughness:0.1, transparent:true, opacity:0.65
+  });
+  const shapes = [];
+  const shapeDefs = [
+    ()=>new THREE.SphereGeometry(1.1, isMobile?16:28, isMobile?16:28),
+    ()=>new THREE.IcosahedronGeometry(0.9, 1),
+    ()=>new THREE.TorusKnotGeometry(0.7, 0.24, isMobile?44:88, isMobile?8:14),
+    ()=>new THREE.TorusGeometry(0.9, 0.28, isMobile?12:20, isMobile?24:40)
+  ];
+  const count = isMobile ? 5 : 9;
+  for (let i = 0; i < count; i++) {
+    const mesh = new THREE.Mesh(shapeDefs[i % shapeDefs.length](), glassMat);
+    mesh.position.set((Math.random()-0.5)*30, (Math.random()-0.5)*18, (Math.random()-0.5)*14 - 6);
+    mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
+    mesh.userData = {rs:[(Math.random()-0.5)*0.006,(Math.random()-0.5)*0.006], bs:0.3+Math.random()*0.3, ba:0.25+Math.random()*0.3, by:mesh.position.y, ph:Math.random()*6, px:mesh.position.x, pz:mesh.position.z};
+    scene.add(mesh); shapes.push(mesh);
+  }
+
+  const pCount = isMobile ? 180 : 420;
+  const pPos = new Float32Array(pCount*3);
+  for (let i=0; i<pCount*3; i++) pPos[i] = (Math.random()-0.5)*56;
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0x00f2fe, size:0.06, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false}));
+  scene.add(particles);
+
+  let mx=0, my=0, tmx=0, tmy=0;
+  window.addEventListener('mousemove', e => {
+    if (bgPaused) return;
+    tmx = (e.clientX/window.innerWidth - 0.5)*2; tmy = (e.clientY/window.innerHeight - 0.5)*2;
+  }, {passive:true});
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    if (bgPaused || document.hidden) return;
+    const t = clock.getElapsedTime();
+    mx += (tmx - mx)*0.04; my += (tmy - my)*0.04;
+    camera.position.x = mx*2; camera.position.y = -my*1.4; camera.lookAt(0,0,0);
+    shapes.forEach(s => {
+      const u = s.userData;
+      s.rotation.x += u.rs[0]; s.rotation.y += u.rs[1];
+      s.position.y = u.by + Math.sin(t*u.bs + u.ph)*u.ba;
+    });
+    particles.rotation.y = t*0.015;
+    renderer.render(scene, camera);
+  }
+  animate();
+  window.bg3dPause = () => { bgPaused = true; };
+  window.bg3dResume = () => { bgPaused = false; };
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth/window.innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+}
+
+function initChips() {
+  if (window.matchMedia('(max-width:768px)').matches) return;
+  const chips = ['Pr','Ae','Ps','Ai','Fi','VS','Cc','DR','Bl','Cv','⚛','Fr'];
+  const layer = document.createElement('div');
+  layer.id = 'chipLayer';
+  layer.style.cssText = 'position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden';
+  chips.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.textContent = c;
+    el.style.cssText = `position:absolute;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);font-size:12px;font-weight:800;color:rgba(255,255,255,.55);left:${(i*17+5)%90}%;top:${(i*23+10)%80}%`;
+    el.dataset.depth = 0.3 + (i%4)*0.2;
+    layer.appendChild(el);
+  });
+  document.body.appendChild(layer);
+  window.addEventListener('mousemove', e => {
+    if (bgPaused) return;
+    const x = (e.clientX/window.innerWidth - 0.5), y = (e.clientY/window.innerHeight - 0.5);
+    [...layer.children].forEach(el => {
+      const d = parseFloat(el.dataset.depth);
+      el.style.transform = `translate(${x*36*d}px,${y*36*d}px)`;
+    });
+  }, {passive:true});
+}
+
+/* ============ BRAND, LAYOUT & CUSTOM SECTIONS ============ */
+function applyBrandAndLayout() {
+  const b = state.brand;
+  document.documentElement.style.setProperty('--blue', b.primaryColor || '#6ea8ff');
+  document.documentElement.style.setProperty('--violet', b.accentColor || '#9b6cff');
+  document.title = `${b.brand} — Edits. Design. Web.`;
+  $('#navBrandText').textContent = b.brand;
+  $('#navLogoImg').src = mediaSrc(b.logoUrl || './media/logo_1798304062598.png');
+  $('#heroLogoImg').src = mediaSrc(b.logoUrl || './media/logo_1798304062598.png');
+  $('#faviconLink').href = mediaSrc(b.logoUrl || './media/logo_1798304062598.png');
+  $('#baBeforeImg').src = mediaSrc(b.beforeUrl || './media/ba_before_1798311221708.jpg');
+  $('#baAfterImg').src = mediaSrc(b.afterUrl || './media/ba_after_1798311228505.jpg');
+  $('#availText').textContent = b.availability || DEFAULT_CFG.availability;
+  const ap = $('#announcePill');
+  ap.classList.toggle('hidden', b.announcementEnabled === false);
+  ap.textContent = b.announcementText || `🔥 Use Code ${b.promoCode || 'FIRST15'} for 15% Off Your First Order`;
+  $('#heroSubtitle').textContent = b.subtitle || DEFAULT_CFG.subtitle;
+  $('#processUpiText').textContent = b.upi || DEFAULT_CFG.upi;
+  const waNum = String(b.wa || '917393949755').replace(/\D/g,'');
+  const waHref = `https://wa.me/${waNum}`;
+  $('#heroWaBtn').href = waHref;
+  $('#footerWaLink').href = waHref;
+  $('#waFloat').href = `${waHref}?text=${encodeURIComponent('Hi ' + (b.owner||'Krishna') + '! I want to discuss a project.')}`;
+  $('#footerInstaLink').href = b.insta || DEFAULT_CFG.insta;
+  $('#footerKrivexaLink').href = b.krivexa || DEFAULT_CFG.krivexa;
+  $('#footerKrivexaBottom').href = b.krivexa || DEFAULT_CFG.krivexa;
+  $('#footerBrandTitle').textContent = b.brand;
+  $('#footerCopyName').textContent = b.brand;
+  $('#footerOwnerName').textContent = b.owner || 'Krishna Verma';
+
+  const vis = state.layout?.visibility || {};
+  $$('[data-sec]').forEach(sec => {
+    const k = sec.dataset.sec;
+    sec.classList.toggle('hidden', vis[k] === false);
+  });
+}
+
+function renderCustomSections() {
+  const wrap = $('#customSectionsWrap');
+  if (!wrap) return;
+  const list = (state.customSections || []).filter(s => s.active !== false);
+  wrap.innerHTML = list.map(s => `
+    <section>
+      <div class="container">
+        <div class="section-head reveal in">
+          ${s.eyebrow ? `<div class="eyebrow">${esc(s.eyebrow)}</div>` : ''}
+          <h2 class="section-title">${esc(s.title || 'Featured')}</h2>
+          ${s.desc ? `<p class="section-sub">${esc(s.desc)}</p>` : ''}
+        </div>
+        <div class="glass" style="padding:26px;text-align:center">
+          <div style="font-size:15px;color:#d5dbe6;white-space:pre-wrap;line-height:1.65">${esc(s.content || s.desc || '')}</div>
+          ${s.ctaText && s.ctaUrl ? `<a href="${esc(s.ctaUrl)}" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:16px">${esc(s.ctaText)}</a>` : ''}
+        </div>
+      </div>
+    </section>
+  `).join('');
+}
+
+async function loadData() {
+  const boot = await api('/bootstrap');
+  if (boot && !boot.__error) {
+    if (boot.brand) state.brand = {...DEFAULT_CFG, ...boot.brand};
+    if (boot.legal) state.legal = boot.legal;
+    if (boot.layout) state.layout = boot.layout;
+    if (Array.isArray(boot.packs) && boot.packs.length) state.packs = boot.packs;
+    if (Array.isArray(boot.addons) && boot.addons.length) state.addons = boot.addons;
+    if (Array.isArray(boot.promos)) state.promos = boot.promos;
+    if (Array.isArray(boot.media) && boot.media.length) state.media = boot.media;
+    if (Array.isArray(boot.reviews) && boot.reviews.length) state.reviews = boot.reviews;
+    if (Array.isArray(boot.faqs) && boot.faqs.length) state.faqs = boot.faqs;
+    if (Array.isArray(boot.customSections)) state.customSections = boot.customSections;
+    if (Array.isArray(boot.publicNotifications)) {
+      const existingIds = new Set(state.notifications.map(x => x.id));
+      for (const n of boot.publicNotifications) {
+        if (!existingIds.has(n.id)) state.notifications.push({id:n.id, title:n.title, message:n.message, type:n.type, time:n.created_at});
+      }
+      localStorage.setItem('kgd_notifs', JSON.stringify(state.notifications.slice(-50)));
+    }
+  }
+}
+
+/* ============ RENDER SECTIONS ============ */
+let packFilter = 'all';
+function renderPacks() {
+  const grid = $('#packsGrid');
+  const list = (state.packs||[]).filter(p => p.active !== 0 && (packFilter==='all' || p.category===packFilter));
+  grid.innerHTML = list.map(p => `
+    <div class="pack-card">
+      ${p.badge?`<div class="pack-badge ${esc(p.badge)}">${p.badge==='best'?'Best Seller':'Popular'}</div>`:''}
+      <div class="pack-icon">${esc(p.icon||'✨')}</div>
+      <div class="pack-title">${esc(p.title)}</div>
+      <div class="pack-desc">${esc(p.desc)}</div>
+      <ul class="pack-features">${(p.features||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      <div class="pack-price"><span class="cur">₹</span><span class="amt">${Number(p.price).toLocaleString('en-IN')}</span></div>
+      <button type="button" class="pack-add ${state.cart.find(c=>c.id===p.id)?'in-cart':''}" onclick="addToCart('${esc(p.id)}', event)">
+        ${state.cart.find(c=>c.id===p.id)?'✓ In Cart':'+ Add to Cart'}
+      </button>
+    </div>
+  `).join('');
+}
+$('#packFilters').addEventListener('click', e => {
+  const b = e.target.closest('.filter-tab'); if (!b) return;
+  $$('#packFilters .filter-tab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); packFilter = b.dataset.filter; renderPacks(); beep(660,0.04);
+});
+
+let workFilter='all', workSearch='';
+function renderWork() {
+  const grid = $('#workGrid');
+  const list = (state.media||[]).filter(m => {
+    if (workFilter!=='all' && m.category!==workFilter) return false;
+    if (workSearch && !(m.title+' '+m.desc).toLowerCase().includes(workSearch.toLowerCase())) return false;
+    return true;
+  });
+  grid.innerHTML = list.map(m => `
+    <div class="work-card ${m.span==='wide'?'wide':''} ${m.span==='large'?'large':''}" onclick="openLightbox('${esc(m.id)}')">
+      ${m.type==='video'
+        ? `<video src="${esc(mediaSrc(m.src))}" muted loop autoplay playsinline></video>`
+        : `<img src="${esc(mediaSrc(m.src))}" alt="${esc(m.title)}" loading="lazy">`}
+      <div class="work-overlay">
+        <div class="work-cat">${esc(m.category)}</div>
+        <div class="work-title">${esc(m.title)}</div>
+        <div class="work-tags"><span class="work-tag">${m.type==='video'?'▶ Video':'🖼 Image'}</span></div>
+      </div>
+    </div>
+  `).join('') || '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)">No projects match your filter.</div>';
+}
+$('#workFilters').addEventListener('click', e => {
+  const b = e.target.closest('.filter-tab'); if (!b) return;
+  $$('#workFilters .filter-tab').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); workFilter = b.dataset.filter; renderWork();
+});
+$('#workSearch').addEventListener('input', e => { workSearch = e.target.value; renderWork(); });
+
+function renderReviews() {
+  $('#reviewsGrid').innerHTML = (state.reviews||[]).map(r => `
+    <div class="review-card reveal in">
+      <div class="review-stars">${'★'.repeat(Number(r.rating||5))}${'☆'.repeat(5-Number(r.rating||5))}</div>
+      <div class="review-text">"${esc(r.text)}"</div>
+      <div class="review-author">
+        <div class="review-avatar">${esc((r.name||'C')[0])}</div>
+        <div><div class="review-name">${esc(r.name)}</div><div class="review-role">${esc(r.role)}</div></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderFAQ() {
+  $('#faqList').innerHTML = (state.faqs||[]).map((f,i) => `
+    <div class="faq-item reveal in" data-i="${i}">
+      <button type="button" class="faq-q">${esc(f.q)}</button>
+      <div class="faq-a"><div class="faq-a-inner">${esc(f.a)}</div></div>
+    </div>
+  `).join('');
+  $$('.faq-q').forEach(q => q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const open = item.classList.contains('open');
+    $$('.faq-item').forEach(x => { x.classList.remove('open'); x.querySelector('.faq-a').style.maxHeight = 0; });
+    if (!open) { item.classList.add('open'); item.querySelector('.faq-a').style.maxHeight = '400px'; beep(880,0.04); }
+  }));
+}
+
+function renderMarquee() {
+  const tools = ['🎬 Premiere Pro','✨ After Effects','🎨 Photoshop','🖌️ Illustrator','✂️ CapCut','🎞️ DaVinci Resolve','🧩 Figma','🧊 Blender','💻 VS Code','⚛️ React','🌀 Framer','🎥 Cinema 4D'];
+  $('#marqueeTrack').innerHTML = [...tools, ...tools].map(t => `<span>${t}</span>`).join('');
+}
+
+function initBA() {
+  const wrap = $('#baWrap'); if (!wrap) return;
+  const after = wrap.querySelector('.ba-after'), handle = $('#baHandle');
+  let dragging = false;
+  const setPos = x => {
+    const rect = wrap.getBoundingClientRect();
+    const p = Math.max(0, Math.min(100, ((x - rect.left) / rect.width) * 100));
+    after.style.clipPath = `inset(0 0 0 ${p}%)`; handle.style.left = p + '%';
+  };
+  wrap.addEventListener('pointerdown', e => { dragging = true; setPos(e.clientX); beep(660,0.03); });
+  window.addEventListener('pointermove', e => { if (dragging) setPos(e.clientX); });
+  window.addEventListener('pointerup', () => dragging = false);
+}
+
+/* ============ CART & CHECKOUT ============ */
+function saveCart() { localStorage.setItem('kgd_cart', JSON.stringify(state.cart)); }
+function cartTotal() { return state.cart.reduce((s,c)=>s+c.price*c.qty,0); }
+function updateCartUI() {
+  const count = state.cart.reduce((s,c)=>s+c.qty,0);
+  $('#cartCount').textContent = count;
+  $('#cartBtn').style.display = count ? 'flex' : 'none';
+}
+
+window.addToCart = function(id, ev) {
+  const pack = (state.packs||[]).find(p=>p.id===id);
+  if (!pack) return;
+  const existing = state.cart.find(c=>c.id===id);
+  if (existing) existing.qty++;
+  else state.cart.push({id, title:pack.title, price:pack.price, qty:1});
+  saveCart(); updateCartUI(); renderPacks();
+  toast(`✓ ${pack.title} added to cart`, 'success'); beep(880,0.06);
+  if (ev && ev.clientX) burstParticles(ev.clientX, ev.clientY);
+};
+window.removeCart = function(id) {
+  state.cart = state.cart.filter(c=>c.id!==id);
+  saveCart(); updateCartUI(); renderPacks(); renderCartBody();
+};
+window.changeQty = function(id, delta) {
+  const item = state.cart.find(c=>c.id===id);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart(); updateCartUI(); renderCartBody();
+};
+
+function renderCartBody() {
+  const body = $('#cartBody');
+  if (!state.cart.length) {
+    body.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--muted)"><div style="font-size:52px;margin-bottom:12px">🛒</div><div style="font-size:15px;font-weight:700;margin-bottom:6px">Your cart is empty</div><div style="font-size:13px">Add a pack to get started!</div></div>`;
+    return;
+  }
+  const sub = cartTotal();
+  const defCode = (state.brand.promoCode || 'FIRST15').toUpperCase();
+  const promo = getPromoByCode(defCode);
+  const disc = calcPromoDiscount(sub, promo);
+  body.innerHTML = `
+    ${state.cart.map(c=>`
+      <div class="cart-item"><div class="cart-item-info">
+        <div class="cart-item-title">${esc(c.title)}</div>
+        <div class="cart-item-price">${fmt(c.price)} × ${c.qty} = ${fmt(c.price*c.qty)}</div>
+        <div class="cart-qty">
+          <button type="button" onclick="changeQty('${esc(c.id)}',-1)">−</button>
+          <span style="font-size:13px;font-weight:700;min-width:20px;text-align:center">${c.qty}</span>
+          <button type="button" onclick="changeQty('${esc(c.id)}',1)">+</button>
+          <button type="button" class="cart-remove" onclick="removeCart('${esc(c.id)}')" style="margin-left:auto">Remove</button>
+        </div>
+      </div></div>
+    `).join('')}
+    <div style="padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--glass-b);margin-top:16px">
+      <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px"><span style="color:var(--muted)">Subtotal</span><span style="font-weight:700">${fmt(sub)}</span></div>
+      ${promo ? `<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:12px"><span style="color:var(--muted)">Promo ${esc(promo.code)}</span><span style="font-weight:700;color:var(--green)">−${fmt(disc)}</span></div>` : ''}
+      <div style="display:flex;justify-content:space-between;font-size:18px;padding-top:12px;border-top:1px solid var(--glass-b)"><span style="font-weight:800">Estimated Total</span><span style="font-weight:900;color:var(--cyan)">${fmt(Math.max(0, sub - disc))}</span></div>
+    </div>
+    <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="startCheckout()">Proceed to Checkout →</button>
+  `;
+}
+
+function getPromoByCode(code) {
+  const c = String(code||'').trim().toUpperCase();
+  if (!c) return null;
+  return (state.promos||[]).find(p => p.code.toUpperCase()===c && p.active !== 0 && p.active !== false) || null;
+}
+function calcPromoDiscount(subtotal, promo) {
+  if (!promo) return 0;
+  if (promo.type === 'flat') return Math.min(subtotal, Number(promo.value || 0));
+  return Math.round(subtotal * (Number(promo.value || 0) / 100));
+}
+
+window.openDrawer = function(id) {
+  closeAllOverlays();
+  $('#'+id).classList.add('open');
+  $('#overlay').classList.add('open');
+  document.body.classList.add('modal-open');
+  window.bg3dPause?.();
+  if (id==='cartDrawer') renderCartBody();
+  if (id==='notifDrawer') renderNotifBody();
+  beep(600,0.04);
+};
+window.closeDrawer = function(id) {
+  $('#'+id).classList.remove('open');
+  if (!$$('.drawer.open, .modal.open').length && !$('#adminPanel').classList.contains('open')) {
+    $('#overlay').classList.remove('open');
+    document.body.classList.remove('modal-open');
+    window.bg3dResume?.();
+  }
+};
+window.closeModal = function(id) { window.closeDrawer(id); };
+function closeAllOverlays() {
+  $$('.drawer.open, .modal.open').forEach(x=>x.classList.remove('open'));
+  $('#overlay').classList.remove('open');
+}
+$('#cartBtn').addEventListener('click', ()=>window.openDrawer('cartDrawer'));
+$('#notifBtn').addEventListener('click', ()=>{
+  window.openDrawer('notifDrawer');
+  state.notifRead = state.notifications.map(n=>n.id);
+  localStorage.setItem('kgd_notifRead', JSON.stringify(state.notifRead));
+  updateNotifBadge();
+});
+$('#overlay').addEventListener('click', ()=>{ closeAllOverlays(); document.body.classList.remove('modal-open'); window.bg3dResume?.(); });
+$('#shareBtn').addEventListener('click', async ()=>{
+  const data = {title:state.brand.brand, text:'Edits. Design. Web. Crafted Like Magic.', url:location.href};
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(location.href); toast('✓ Link copied to clipboard','success'); }
+  } catch {}
+});
+
+/* ============ NOTIFICATIONS ============ */
+function updateNotifBadge() {
+  const unread = state.notifications.filter(n=>!state.notifRead.includes(n.id)).length;
+  const badge = $('#notifBadge');
+  if (unread > 0) { badge.textContent = unread; badge.classList.remove('hidden'); }
+  else badge.classList.add('hidden');
+}
+function renderNotifBody() {
+  const body = $('#notifBody');
+  if (!state.notifications.length) {
+    body.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--muted)"><div style="font-size:52px;margin-bottom:12px">🔔</div><div style="font-size:15px;font-weight:700;margin-bottom:6px">No notifications yet</div><div style="font-size:13px">You'll see order updates, promos, and studio news here.</div></div>`;
+    return;
+  }
+  body.innerHTML = state.notifications.slice().reverse().map(n=>`
+    <div class="notif-item ${state.notifRead.includes(n.id)?'':'unread'}">
+      <div class="notif-title">${esc(n.title)}</div>
+      <div class="notif-msg">${esc(n.message)}</div>
+      <div class="notif-time">${new Date(n.time).toLocaleString('en-IN')}</div>
+    </div>
+  `).join('');
+}
+function pushNotif(title, message, type='info') {
+  const n = {id:uid(), title, message, type, time:now()};
+  state.notifications.push(n);
+  localStorage.setItem('kgd_notifs', JSON.stringify(state.notifications.slice(-50)));
+  updateNotifBadge();
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try { new Notification(title, {body:message, icon:mediaSrc(state.brand.logoUrl)}); } catch {}
+  }
+}
+
+/* ============ CHECKOUT ============ */
+window.startCheckout = function() {
+  if (!state.cart.length) { toast('Cart is empty','error'); return; }
+  window.closeDrawer('cartDrawer');
+  state.checkoutStep = 1;
+  state.checkoutData = {promo:(state.brand.promoCode||'FIRST15').toUpperCase(), addons:[], customer:{}, brief:''};
+  renderCheckoutStep();
+  $('#checkoutModal').classList.add('open');
+  $('#overlay').classList.add('open');
+  document.body.classList.add('modal-open');
+  window.bg3dPause?.();
+};
+window.closeCheckout = function() { window.closeDrawer('checkoutModal'); };
+function checkoutSubtotal() { return cartTotal() + state.checkoutData.addons.reduce((s,a)=>s+Number(a.price),0); }
+function checkoutDiscount() { return calcPromoDiscount(checkoutSubtotal(), getPromoByCode(state.checkoutData.promo)); }
+function checkoutFinalTotal() { return Math.max(0, checkoutSubtotal() - checkoutDiscount()); }
+
+function renderCheckoutStep() {
+  $$('.step-indicator').forEach(el=>el.classList.toggle('active', parseInt(el.dataset.step) <= state.checkoutStep));
+  $('#checkoutTitle').textContent = `Checkout — Step ${state.checkoutStep} of 3`;
+  const body = $('#checkoutBody');
+  if (state.checkoutStep === 1) {
+    const promoObj = getPromoByCode(state.checkoutData.promo);
+    body.innerHTML = `
+      <div class="field" style="margin-bottom:12px"><label>Full Name *</label><input id="coName" placeholder="Your name" value="${esc(state.checkoutData.customer.name||'')}"></div>
+      <div class="field" style="margin-bottom:12px"><label>WhatsApp / Phone *</label><input id="coPhone" placeholder="+91..." value="${esc(state.checkoutData.customer.phone||'')}" type="tel"></div>
+      <div class="field" style="margin-bottom:12px"><label>Email *</label><input id="coEmail" placeholder="you@email.com" type="email" value="${esc(state.checkoutData.customer.email||'')}"></div>
+      <div class="field" style="margin-bottom:12px"><label>Project Brief / Reference Link</label><textarea id="coBrief" placeholder="Describe your vision, style, Drive links...">${esc(state.checkoutData.brief||'')}</textarea></div>
+      <div style="margin-bottom:12px">
+        <label style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:8px">Add-ons (Optional)</label>
+        ${(state.addons||[]).filter(a=>a.active!==0 && a.active!==false).map(a=>`
+          <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--glass-b);margin-bottom:8px;cursor:pointer">
+            <input type="checkbox" onchange="toggleAddon('${esc(a.id)}',this.checked)" ${state.checkoutData.addons.find(x=>x.id===a.id)?'checked':''} style="width:18px;height:18px;accent-color:#6ea8ff">
+            <div style="flex:1;font-size:13px;font-weight:700">${esc(a.name)}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--cyan)">+${fmt(a.price)}</div>
+          </label>
+        `).join('')}
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>Promo Code</label>
+        <div style="display:flex;gap:8px">
+          <input id="coPromo" style="flex:1" value="${esc(state.checkoutData.promo||'')}" placeholder="FIRST15">
+          <button type="button" class="btn btn-ghost" style="padding:10px 18px" onclick="applyCoPromo()">Apply</button>
+        </div>
+        <div style="font-size:12px;color:${promoObj?'var(--green)':'var(--muted)'}">${promoObj?`✓ ${esc(promoObj.code)} applied (${promoObj.value}${promoObj.type==='flat'?'₹':'%'} off)`:'Enter promo code or leave empty'}</div>
+      </div>
+      <div style="padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--glass-b);margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--muted)">Subtotal</span><span>${fmt(checkoutSubtotal())}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--muted)">Discount</span><span style="color:var(--green)">−${fmt(checkoutDiscount())}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:900;padding-top:10px;border-top:1px solid var(--glass-b)"><span>Total</span><span style="color:var(--cyan)">${fmt(checkoutFinalTotal())}</span></div>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;justify-content:center" onclick="checkoutNext()">Continue to Payment →</button>
+    `;
+  } else if (state.checkoutStep === 2) {
+    const upiId = state.brand.upi || '7393949755fam';
+    const upiLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(state.brand.brand)}&am=${checkoutFinalTotal()}&cu=INR&tn=${encodeURIComponent('Order KGD')}`;
+    body.innerHTML = `
+      <div class="upi-box">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Pay via UPI (any app)</div>
+        <div style="font-size:28px;font-weight:900;color:var(--cyan)">${fmt(checkoutFinalTotal())}</div>
+        <div id="qrcode"><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}" alt="UPI QR"></div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px">UPI ID (Tap to copy)</div>
+        <div class="upi-id" onclick="copyUPI()">${esc(upiId)} 📋</div>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <a href="${esc(upiLink)}" class="btn btn-primary" style="flex:1;justify-content:center">Open UPI App</a>
+          <button type="button" class="btn btn-ghost" onclick="copyUPI()" style="flex:1;justify-content:center">Copy UPI</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button type="button" class="btn btn-ghost" style="flex:1;justify-content:center" onclick="checkoutBack()">← Back</button>
+        <button type="button" class="btn btn-primary" style="flex:1;justify-content:center" onclick="checkoutNext()">I've Paid →</button>
+      </div>
+    `;
+  } else {
+    body.innerHTML = `
+      <div style="padding:14px;border-radius:14px;background:rgba(52,199,89,.08);border:1px solid rgba(52,199,89,.3);margin-bottom:16px">
+        <div style="font-size:13px;color:#a8e6b4">💡 Enter the 12-digit UTR / Transaction ID from your UPI payment history.</div>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label>12-Digit UTR / Transaction ID</label>
+        <input id="coUTR" placeholder="425193847261" maxlength="12" inputmode="numeric" style="font-family:monospace;font-size:18px;letter-spacing:2px;text-align:center">
+      </div>
+      <div style="padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--glass-b);margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span style="color:var(--muted)">Total</span><span style="font-weight:700">${fmt(checkoutFinalTotal())}</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Order details are emailed to ${esc(state.brand.email)} & tracked live.</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn btn-ghost" style="flex:1;justify-content:center" onclick="checkoutBack()">← Back</button>
+        <button type="button" class="btn btn-primary" id="confirmOrderBtn" style="flex:1;justify-content:center" onclick="completeOrder()">✓ Confirm Order</button>
+      </div>
+    `;
+  }
+}
+
+window.toggleAddon = function(id, on) {
+  const a = (state.addons||[]).find(x=>x.id===id); if (!a) return;
+  if (on) { if (!state.checkoutData.addons.find(x=>x.id===id)) state.checkoutData.addons.push(a); }
+  else state.checkoutData.addons = state.checkoutData.addons.filter(x=>x.id!==id);
+  renderCheckoutStep(); beep(660,0.03);
+};
+window.applyCoPromo = async function() {
+  state.checkoutData.customer = {name:$('#coName').value.trim(), phone:$('#coPhone').value.trim(), email:$('#coEmail').value.trim()};
+  state.checkoutData.brief = $('#coBrief').value.trim();
+  const code = $('#coPromo').value.trim().toUpperCase();
+  state.checkoutData.promo = code;
+  if (code) {
+    const res = await api('/promos/validate', {method:'POST', body:JSON.stringify({code})});
+    if (res?.ok && res.promo && !getPromoByCode(code)) state.promos.push(res.promo);
+  }
+  renderCheckoutStep();
+  toast(getPromoByCode(code) ? `✓ Promo ${code} applied` : 'Promo code not found', getPromoByCode(code)?'success':'error');
+};
+window.copyUPI = function() {
+  navigator.clipboard.writeText(state.brand.upi || '7393949755fam').then(()=>toast('✓ UPI ID copied','success'));
+};
+window.checkoutNext = function() {
+  if (state.checkoutStep === 1) {
+    const name = $('#coName').value.trim(), phone = $('#coPhone').value.trim(), email = $('#coEmail').value.trim();
+    if (!name || !phone || !email) { toast('Please fill name, phone & email','error'); return; }
+    state.checkoutData.customer = {name, phone, email};
+    state.checkoutData.brief = $('#coBrief').value.trim();
+    state.checkoutData.promo = $('#coPromo').value.trim().toUpperCase();
+  }
+  state.checkoutStep = Math.min(3, state.checkoutStep + 1);
+  renderCheckoutStep(); beep(660,0.04);
+};
+window.checkoutBack = function() { state.checkoutStep = Math.max(1, state.checkoutStep - 1); renderCheckoutStep(); };
+
+window.completeOrder = async function() {
+  const utr = $('#coUTR').value.trim();
+  if (!/^\d{12}$/.test(utr)) { toast('Please enter a valid 12-digit UTR','error'); return; }
+  const btn = $('#confirmOrderBtn'); if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+  const orderId = 'KGD-' + Math.floor(1000 + Math.random()*9000);
+  const order = {
+    id: orderId,
+    customer: state.checkoutData.customer,
+    items: state.cart.map(c=>({title:c.title, qty:c.qty, price:c.price})),
+    addons: state.checkoutData.addons.map(a=>({name:a.name, price:a.price})),
+    brief: state.checkoutData.brief,
+    promo: getPromoByCode(state.checkoutData.promo) ? state.checkoutData.promo : '',
+    discount: checkoutDiscount(),
+    total: checkoutFinalTotal(),
+    utr, status:'pending', createdAt: now(), deliveryUrl:'', publicNote:'', adminNote:''
+  };
+  state.orders.unshift(order);
+  localStorage.setItem('kgd_orders', JSON.stringify(state.orders));
+  const res = await api('/orders', {method:'POST', body:JSON.stringify(order)});
+  if (!res || res.__error || !res.emailSent) {
+    sendFormSubmitFallback(`🎉 New Order #${orderId} — ${order.customer.name}`, {
+      Order_ID: '#' + orderId,
+      Customer_Name: order.customer.name,
+      WhatsApp_Phone: order.customer.phone,
+      Customer_Email: order.customer.email,
+      Items: order.items.map(i=>`${i.title} x${i.qty}`).join(', '),
+      Addons: order.addons.map(a=>a.name).join(', ') || 'None',
+      Promo: order.promo || 'None',
+      Total_Paid: `₹${order.total}`,
+      UTR: utr,
+      Project_Brief: order.brief || '-'
+    });
+  }
+  pushNotif('🎉 Order Placed!', `Order #${orderId} received. Track live status anytime.`, 'order');
+  fireConfetti();
+  const waNum = String(state.brand.wa || '917393949755').replace(/\D/g,'');
+  const waMsg = `Hi ${state.brand.owner||'Krishna'}! I just placed Order #${orderId}\n\nName: ${order.customer.name}\nPhone: ${order.customer.phone}\nEmail: ${order.customer.email}\nItems: ${order.items.map(i=>i.title+' x'+i.qty).join(', ')}\nAmount: ₹${order.total}\nUTR: ${utr}\n\nBrief: ${order.brief||'-'}`;
+  const waLink = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+  $('#checkoutBody').innerHTML = `
+    <div style="text-align:center;padding:16px 0">
+      <div style="font-size:58px;margin-bottom:10px">🎉</div>
+      <h3 style="font-size:22px;font-weight:900;margin-bottom:8px">Order Confirmed!</h3>
+      <div style="font-size:24px;font-weight:900;color:var(--cyan);padding:14px;border-radius:14px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);margin-bottom:16px">#${esc(orderId)}</div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px">UTR <strong>${esc(utr)}</strong> saved. Full details have been notified to <strong>${esc(state.brand.email)}</strong>.</p>
+      <a href="${esc(waLink)}" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%;justify-content:center;margin-bottom:10px">💬 Open WhatsApp to Confirm</a>
+      <button type="button" class="btn btn-ghost" style="width:100%;justify-content:center" onclick="closeCheckout()">✓ Done</button>
+    </div>
+  `;
+  state.cart = []; saveCart(); updateCartUI(); renderPacks();
+  beep(880,0.15,'sine',0.08);
+};
+
+/* ============ CONFETTI & BURST ============ */
+function fireConfetti() {
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed;inset:0;z-index:9999;pointer-events:none';
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  const colors = ['#6ea8ff','#9b6cff','#22d3ee','#ffc46b','#34c759','#ff453a'];
+  const parts = Array.from({length:110}, () => ({x:window.innerWidth/2,y:window.innerHeight/2,vx:(Math.random()-0.5)*14,vy:(Math.random()-0.5)*14-3,g:0.28,life:110,size:4+Math.random()*6,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*Math.PI,rotSpeed:(Math.random()-0.5)*0.2}));
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    parts.forEach(p => {
+      if (p.life <= 0) return;
+      p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.life--; p.rot+=p.rotSpeed;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.color; ctx.globalAlpha=Math.min(1,p.life/40);
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.6); ctx.restore();
+    });
+    if (parts.some(p=>p.life>0)) requestAnimationFrame(draw); else canvas.remove();
+  }
+  draw();
+}
+function burstParticles(x, y) {
+  for (let i=0; i<8; i++) {
+    const el = document.createElement('div');
+    el.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:8px;height:8px;border-radius:50%;background:var(--blue);pointer-events:none;z-index:9999;box-shadow:0 0 10px var(--blue)`;
+    document.body.appendChild(el);
+    const a = (Math.PI*2*i)/8 + Math.random(), v = 40 + Math.random()*30;
+    el.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v}px)) scale(0)`,opacity:0}], {duration:600, easing:'cubic-bezier(.22,1,.36,1)'}).onfinish = () => el.remove();
+  }
+}
+
+/* ============ TRACKING, REVISION & INVOICE ============ */
+window.trackOrder = async function() {
+  const id = $('#trackInput').value.trim().replace(/^#/,'').toUpperCase();
+  if (!id) { toast('Enter an Order ID','error'); return; }
+  const res = await api('/orders/'+encodeURIComponent(id));
+  let order = res && !res.__error ? res.data : state.orders.find(o=>o.id.toUpperCase()===id);
+  const box = $('#trackerResult');
+  if (!order) {
+    box.innerHTML = `<div class="track-card" style="text-align:center;padding:40px"><div style="font-size:40px;margin-bottom:12px">❌</div><div style="font-size:15px;font-weight:700">Order not found</div><div style="font-size:13px;color:var(--muted);margin-top:6px">Check your Order ID or contact Krishna on WhatsApp.</div></div>`;
+    return;
+  }
+  const steps = [{key:'pending',label:'Pending Verification',cls:'status-pending'},{key:'verified',label:'Payment Verified',cls:'status-verified'},{key:'progress',label:'In Progress',cls:'status-progress'},{key:'delivered',label:'Delivered',cls:'status-delivered'}];
+  let curIdx = steps.findIndex(s=>s.key===order.status);
+  const statusObj = curIdx>=0 ? steps[curIdx] : {label:order.status.toUpperCase(), cls:'status-'+order.status};
+  if (curIdx < 0) curIdx = order.status==='revision' ? 2 : 0;
+  box.innerHTML = `
+    <div class="track-card">
+      <div class="track-head">
+        <div><div class="track-id">#${esc(order.id)}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">Placed ${new Date(order.createdAt).toLocaleString('en-IN')}</div></div>
+        <div class="track-status ${esc(statusObj.cls)}">${esc(statusObj.label)}</div>
+      </div>
+      <div class="track-progress"><div class="progress-steps">
+        <div class="progress-fill" style="width:${(curIdx/(steps.length-1))*100}%"></div>
+        ${steps.map((s,i)=>`<div class="progress-step ${i<=curIdx?'done':''}"><div class="progress-dot">${i<=curIdx?'✓':i+1}</div><span>${esc(s.label)}</span></div>`).join('')}
+      </div></div>
+      ${order.publicNote?`<div style="padding:12px;border-radius:12px;background:rgba(110,168,255,.1);border:1px solid rgba(110,168,255,.3);margin-bottom:14px;font-size:13px"><strong>Note from Krishna:</strong> ${esc(order.publicNote)}</div>`:''}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+        <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,.04)"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700">Total</div><div style="font-size:18px;font-weight:900;color:var(--cyan)">${fmt(order.total)}</div></div>
+        <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,.04)"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700">UTR</div><div style="font-size:15px;font-weight:800;font-family:monospace">${esc(order.utr)}</div></div>
+      </div>
+      <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,.04);margin-bottom:14px">
+        <div style="font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:6px">Items</div>
+        ${(order.items||[]).map(i=>`<div style="font-size:13px;margin-bottom:4px">• ${esc(i.title)} × ${i.qty} — ${fmt(i.price*i.qty)}</div>`).join('')}
+      </div>
+      ${order.deliveryUrl?`<a href="${esc(order.deliveryUrl)}" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:10px">📦 Download Delivery</a>`:''}
+      <div style="display:flex;gap:10px">
+        <button type="button" class="btn btn-ghost" style="flex:1;justify-content:center" onclick="printInvoice('${esc(order.id)}')">🖨 Invoice</button>
+        <button type="button" class="btn btn-ghost" style="flex:1;justify-content:center" onclick="requestRevision('${esc(order.id)}')">🔁 Request Revision</button>
+      </div>
+    </div>
+  `;
+  state._lastTracked = order;
+  beep(660,0.05);
+};
+
+window.requestRevision = async function(orderId) {
+  const msg = prompt('Describe the revision you need (2 free revisions included):');
+  if (!msg || !msg.trim()) return;
+  const res = await api('/orders/'+encodeURIComponent(orderId)+'/revision', {method:'POST', body:JSON.stringify({message:msg.trim()})});
+  if (!res || res.__error || !res.emailSent) {
+    sendFormSubmitFallback(`🔁 Revision Request — #${orderId}`, {Order_ID:'#'+orderId, Revision_Message:msg.trim()});
+  }
+  pushNotif('🔁 Revision Requested', `Revision requested for #${orderId}. Krishna will reply soon.`, 'revision');
+  const waNum = String(state.brand.wa || '917393949755').replace(/\D/g,'');
+  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent('Revision request for #'+orderId+': '+msg)}`,'_blank');
+  toast('✓ Revision request sent','success');
+};
+
+window.printInvoice = function(orderId) {
+  const order = (state._lastTracked?.id===orderId ? state._lastTracked : null) || state.orders.find(o=>o.id===orderId);
+  if (!order) return;
+  const w = window.open('', '_blank', 'width=640,height=820');
+  w.document.write(`<html><head><title>Invoice #${esc(order.id)}</title><style>body{font-family:system-ui,sans-serif;padding:32px;color:#000}h1{font-size:22px;margin-bottom:6px}.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}.total{font-size:20px;font-weight:900;padding-top:14px;border-top:2px solid #000}.head{border-bottom:3px solid #6ea8ff;padding-bottom:14px;margin-bottom:22px}</style></head><body>
+    <div class="head"><h1>${esc(state.brand.brand)}</h1><div>by ${esc(state.brand.owner)} · ${esc(state.brand.email)} · WhatsApp ${esc(state.brand.waDisplay)}</div></div>
+    <div style="margin-bottom:16px"><strong>Invoice #${esc(order.id)}</strong><br>Date: ${new Date(order.createdAt).toLocaleString('en-IN')}<br>Customer: ${esc(order.customer?.name)}<br>Phone: ${esc(order.customer?.phone)}<br>Email: ${esc(order.customer?.email)}</div>
+    ${(order.items||[]).map(i=>`<div class="row"><span>${esc(i.title)} × ${i.qty}</span><span>${fmt(i.price*i.qty)}</span></div>`).join('')}
+    ${(order.addons||[]).map(a=>`<div class="row"><span>Add-on: ${esc(a.name)}</span><span>${fmt(a.price)}</span></div>`).join('')}
+    <div class="row"><span>Discount (${esc(order.promo||'None')})</span><span>−${fmt(order.discount||0)}</span></div>
+    <div class="row total"><span>Total Paid</span><span>${fmt(order.total)}</span></div>
+    <div style="margin-top:14px;font-size:13px">UTR: ${esc(order.utr)} · Status: ${esc(order.status)}</div>
+    <div style="margin-top:30px;font-size:12px;color:#666">Thank you for choosing ${esc(state.brand.brand)}!</div></body></html>`);
+  w.document.close(); setTimeout(()=>w.print(), 300);
+};
+
+/* ============ QUOTE FORM & LEGAL & LIGHTBOX ============ */
+$('#quoteForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const inq = Object.fromEntries(new FormData(e.target));
+  inq.id = 'Q-' + Date.now(); inq.createdAt = now();
+  state.inquiries.unshift(inq);
+  localStorage.setItem('kgd_inquiries', JSON.stringify(state.inquiries));
+  const res = await api('/inquiries', {method:'POST', body:JSON.stringify(inq)});
+  if (!res || res.__error || !res.emailSent) {
+    sendFormSubmitFallback(`📩 Custom Quote Request — ${inq.name}`, inq);
+  }
+  pushNotif('📩 Quote Request Sent', `Krishna will respond to your quote request soon.`, 'info');
+  toast('✓ Quote request sent! Krishna will reply within hours.', 'success');
+  beep(880,0.1); e.target.reset();
+});
+
+window.openLegal = function(key) {
+  const l = state.legal?.[key]; if (!l) return;
+  $('#legalTitle').textContent = l.title;
+  $('#legalBody').innerHTML = l.body;
+  $('#legalModal').classList.add('open'); $('#overlay').classList.add('open');
+  document.body.classList.add('modal-open'); window.bg3dPause?.();
+};
+
+window.openLightbox = function(id) {
+  const m = (state.media||[]).find(x=>x.id===id); if (!m) return;
+  $('#lightboxContent').innerHTML = (m.type==='video'
+    ? `<video src="${esc(mediaSrc(m.src))}" controls autoplay playsinline style="border-radius:18px"></video>`
+    : `<img src="${esc(mediaSrc(m.src))}" alt="${esc(m.title)}">`)
+    + `<div class="lightbox-info"><h4>${esc(m.title)}</h4><p>${esc(m.desc)}</p><button type="button" class="btn btn-primary" onclick="closeLightbox();location.hash='#packs'">Order Similar Style →</button></div>`;
+  $('#lightbox').classList.add('open'); document.body.classList.add('modal-open'); window.bg3dPause?.(); beep(600,0.04);
+};
+window.closeLightbox = function() {
+  $('#lightbox').classList.remove('open');
+  const v = $('#lightboxContent video'); if (v) v.pause();
+  document.body.classList.remove('modal-open'); window.bg3dResume?.();
+};
+
+/* ============ ADMIN CONTROL CENTER ============ */
+let adminSSE = null;
+function startAdminStream() {
+  if (adminSSE) { try { adminSSE.close(); } catch {} }
+  if (!state.adminToken) return;
+  try {
+    adminSSE = new EventSource(`${API_BASE}/admin/stream?token=${encodeURIComponent(state.adminToken)}`);
+    adminSSE.onmessage = ev => {
+      try {
+        const msg = JSON.parse(ev.data);
+        if (msg.event === 'notification' && msg.notification) {
+          state.adminNotifications.unshift(msg.notification);
+          updateAdminBadge();
+          toast(`${msg.notification.title}: ${msg.notification.message}`, 'success');
+          beep(980, 0.12);
+          if ($('#adminPanel').classList.contains('open') && state.activeAdminTab === 'overview') renderAdminTab('overview');
+        }
+      } catch {}
+    };
+  } catch {}
+}
+
+function updateAdminBadge() {
+  const unread = (state.adminNotifications||[]).filter(n=>!n.read).length;
+  const b = $('#adminBadge');
+  if (unread > 0) { b.textContent = unread; b.classList.remove('hidden'); } else b.classList.add('hidden');
+}
+
+window.refreshAdminData = async function() {
+  const d = await api('/admin/dashboard');
+  if (!d || d.__error) {
+    $('#adminSyncBadge').textContent = 'Offline / Local Fallback';
+    if (d?.status === 401) { state.adminToken = ''; sessionStorage.removeItem('kgd_admin_token'); }
+    renderAdminTab(state.activeAdminTab);
+    return;
+  }
+  $('#adminSyncBadge').textContent = 'SQLite Synced ✓';
+  state.orders = d.orders || [];
+  state.inquiries = d.inquiries || [];
+  state.customers = d.customers || [];
+  state.adminNotifications = d.notifications || [];
+  state.emailLogs = d.emailLogs || [];
+  state.auditLogs = d.auditLogs || [];
+  state.packs = d.packs || state.packs;
+  state.addons = d.addons || state.addons;
+  state.promos = d.promos || state.promos;
+  state.media = d.media || state.media;
+  state.reviews = d.reviews || state.reviews;
+  state.faqs = d.faqs || state.faqs;
+  state.customSections = d.customSections || [];
+  if (d.brand) state.brand = {...DEFAULT_CFG, ...d.brand};
+  if (d.legal) state.legal = d.legal;
+  if (d.layout) state.layout = d.layout;
+  if (d.emailConfig) state.emailConfig = d.emailConfig;
+  updateAdminBadge();
+  renderAdminTab(state.activeAdminTab);
+};
+
+$('#adminBtn').addEventListener('click', () => {
+  if (state.adminToken) {
+    $('#adminPanel').classList.add('open');
+    document.body.classList.add('modal-open');
+    window.bg3dPause?.();
+    window.refreshAdminData();
+    startAdminStream();
+    return;
+  }
+  $('#adminLoginModal').classList.add('open');
+  $('#overlay').classList.add('open');
+  document.body.classList.add('modal-open');
+  window.bg3dPause?.();
+  setTimeout(()=>$('#adminLoginPw')?.focus(), 80);
+});
+
+window.adminLoginSubmit = async function(e) {
+  e.preventDefault();
+  const pw = $('#adminLoginPw').value;
+  const res = await api('/admin/login', {method:'POST', body:JSON.stringify({password:pw})});
+  if (res && res.ok && res.token) {
+    state.adminToken = res.token;
+    sessionStorage.setItem('kgd_admin_token', res.token);
+    $('#adminLoginPw').value = '';
+    window.closeModal('adminLoginModal');
+    $('#adminPanel').classList.add('open');
+    document.body.classList.add('modal-open');
+    window.bg3dPause?.();
+    await window.refreshAdminData();
+    startAdminStream();
+    toast('✓ Welcome, Krishna', 'success');
+  } else if (res === null && pw === 'krishna2024') {
+    state.adminToken = 'local';
+    window.closeModal('adminLoginModal');
+    $('#adminPanel').classList.add('open');
+    document.body.classList.add('modal-open');
+    window.bg3dPause?.();
+    renderAdminTab('overview');
+    toast('✓ Local Admin Mode (backend offline)', 'info');
+  } else {
+    toast(res?.error || 'Incorrect password', 'error');
+  }
+};
+
+window.adminLogout = async function() {
+  await api('/admin/logout', {method:'POST'});
+  state.adminToken = '';
+  sessionStorage.removeItem('kgd_admin_token');
+  if (adminSSE) { try { adminSSE.close(); } catch {} }
+  window.closeAdmin();
+  toast('Logged out');
+};
+
+window.closeAdmin = function() {
+  $('#adminPanel').classList.remove('open');
+  document.body.classList.remove('modal-open');
+  window.bg3dResume?.();
+};
+
+$$('.admin-tab').forEach(tab => tab.addEventListener('click', () => {
+  $$('.admin-tab').forEach(x=>x.classList.remove('active'));
+  tab.classList.add('active');
+  state.activeAdminTab = tab.dataset.tab;
+  renderAdminTab(tab.dataset.tab);
+  beep(600,0.03);
+}));
+
+function renderAdminTab(tab) {
+  const main = $('#adminMain');
+  if (tab==='overview') main.innerHTML = renderAdminOverview();
+  else if (tab==='crm') { main.innerHTML = renderAdminCRM(); window.renderCRMTable(); }
+  else if (tab==='sections') main.innerHTML = renderAdminSections();
+  else if (tab==='media') main.innerHTML = renderAdminMedia();
+  else if (tab==='packs') main.innerHTML = renderAdminPacks();
+  else if (tab==='content') main.innerHTML = renderAdminContent();
+  else if (tab==='brand') main.innerHTML = renderAdminBrand();
+  else if (tab==='settings') main.innerHTML = renderAdminSettings();
+}
+
+function renderAdminOverview() {
+  const orders = state.orders || [];
+  const total = orders.reduce((s,o)=>s+Number(o.total||0),0);
+  const todayTotal = orders.filter(o=>new Date(o.createdAt).toDateString()===new Date().toDateString()).reduce((s,o)=>s+Number(o.total||0),0);
+  const weekTotal = orders.filter(o=>Date.now()-new Date(o.createdAt)<7*864e5).reduce((s,o)=>s+Number(o.total||0),0);
+  const notifs = state.adminNotifications.length ? state.adminNotifications : state.notifications;
+  return `
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:20px">📊 Overview & Live Notifications</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Today Revenue</div><div class="kpi-value">${fmt(todayTotal)}</div></div>
+      <div class="kpi"><div class="kpi-label">7-Day Revenue</div><div class="kpi-value">${fmt(weekTotal)}</div></div>
+      <div class="kpi"><div class="kpi-label">Total Orders</div><div class="kpi-value">${orders.length}</div></div>
+      <div class="kpi"><div class="kpi-label">Customers</div><div class="kpi-value">${state.customers.length}</div></div>
+      <div class="kpi"><div class="kpi-label">Quote Inquiries</div><div class="kpi-value">${state.inquiries.length}</div></div>
+      <div class="kpi"><div class="kpi-label">Lifetime Revenue</div><div class="kpi-value">${fmt(total)}</div></div>
+    </div>
+    <div class="admin-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">🔔 Notification Center</h3>
+        <button type="button" class="admin-btn" onclick="markAllAdminNotifsRead()">✓ Mark All Read</button>
+      </div>
+      ${notifs.slice(0,15).map(n=>`
+        <div style="padding:12px;border-radius:12px;background:${n.read?'rgba(255,255,255,.02)':'rgba(110,168,255,.09)'};margin-bottom:8px;border:1px solid ${n.read?'var(--glass-b)':'rgba(110,168,255,.4)'}">
+          <div style="font-size:13px;font-weight:700">${esc(n.title)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(n.message)}</div>
+          <div style="font-size:10px;color:var(--dim);margin-top:6px">${new Date(n.created_at||n.time).toLocaleString('en-IN')}</div>
+        </div>
+      `).join('') || '<div style="color:var(--muted);font-size:13px">No notifications yet.</div>'}
+    </div>
+    <div class="admin-card">
+      <h3>📧 Email Delivery Logs (${esc(state.emailConfig.ownerEmail)})</h3>
+      ${state.emailLogs.length ? state.emailLogs.slice(0,15).map(l=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.03);margin-bottom:8px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:13px;font-weight:700">${esc(l.subject)}</div>
+            <div style="font-size:11px;color:var(--muted)">Status: <strong style="color:${l.status==='sent'?'var(--green)':'var(--gold)'}">${esc(l.status)}</strong> ${l.error?`· ${esc(l.error)}`:''}</div>
+          </div>
+          <button type="button" class="admin-btn" onclick="resendEmailLog('${esc(l.id)}')">Resend</button>
+        </div>
+      `).join('') : '<div style="font-size:13px;color:var(--muted)">Email delivery logs appear after orders or test emails.</div>'}
+    </div>
+  `;
+}
+
+window.markAllAdminNotifsRead = async function() {
+  await api('/admin/notifications/read', {method:'POST', body:'{}'});
+  state.adminNotifications.forEach(n=>n.read=1);
+  updateAdminBadge(); renderAdminTab('overview'); toast('✓ Marked read','success');
+};
+
+window.resendEmailLog = async function(id) {
+  const r = await api('/admin/resend-email/'+encodeURIComponent(id), {method:'POST'});
+  toast(r?.ok ? '✓ Email sent!' : ('Email status: ' + (r?.reason||'SMTP not set')), r?.ok?'success':'info');
+  window.refreshAdminData();
+};
+
+/* ---- CRM TAB ---- */
+function renderAdminCRM() {
+  return `
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:20px">👥 Customers, Orders & Quote Inquiries</h2>
+    <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <input class="admin-input" style="max-width:280px" id="crmSearch" placeholder="🔍 Search name, phone, email, #KGD..." oninput="renderCRMTable()">
+      <select class="admin-select" style="max-width:190px" id="crmStatus" onchange="renderCRMTable()">
+        <option value="">All Statuses</option><option value="pending">Pending</option><option value="verified">Verified</option>
+        <option value="progress">In Progress</option><option value="revision">Revision</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option>
+      </select>
+      <button type="button" class="admin-btn primary" onclick="exportCRM('json')">📥 Export JSON</button>
+      <button type="button" class="admin-btn primary" onclick="exportCRM('csv')">📊 Export CSV</button>
+    </div>
+    <div class="admin-card" id="crmTable"></div>
+    <div class="admin-card" id="crmCustomersBox"></div>
+    <div class="admin-card" id="crmInquiriesBox"></div>
+  `;
+}
+
+window.renderCRMTable = function() {
+  const search = ($('#crmSearch')?.value||'').toLowerCase();
+  const statusF = $('#crmStatus')?.value||'';
+  const list = (state.orders||[]).filter(o=>{
+    if (statusF && o.status!==statusF) return false;
+    const text = (o.id+' '+(o.customer?.name||'')+' '+(o.customer?.phone||'')+' '+(o.customer?.email||'')+' '+(o.utr||'')).toLowerCase();
+    if (search && !text.includes(search)) return false;
+    return true;
+  });
+  $('#crmTable').innerHTML = `<h3>📦 Orders (${list.length})</h3>` + (list.length ? `
+    <div style="overflow-x:auto"><table class="admin-table">
+      <thead><tr><th>Order</th><th>Customer Details</th><th>Items & Brief</th><th>Total / UTR</th><th>Status & Delivery</th><th>Actions</th></tr></thead>
+      <tbody>${list.map(o=>{
+        const cleanPh = String(o.customer?.phone||'').replace(/\D/g,'');
+        return `<tr>
+          <td><strong>#${esc(o.id)}</strong><br><span style="font-size:11px;color:var(--muted)">${new Date(o.createdAt).toLocaleString('en-IN')}</span></td>
+          <td>
+            <div style="font-weight:700">${esc(o.customer?.name)}</div>
+            <a href="https://wa.me/${esc(cleanPh)}" target="_blank" style="font-size:11px;color:var(--cyan);display:inline-block;margin-top:2px">💬 ${esc(o.customer?.phone)}</a><br>
+            <a href="mailto:${esc(o.customer?.email)}" style="font-size:11px;color:var(--muted)">✉ ${esc(o.customer?.email)}</a>
+          </td>
+          <td style="font-size:12px;max-width:240px">${(o.items||[]).map(i=>`${esc(i.title)}×${i.qty}`).join('<br>')}${o.brief?`<div style="margin-top:6px;color:var(--muted);font-size:11px">${esc(o.brief.slice(0,90))}</div>`:''}</td>
+          <td><strong>${fmt(o.total)}</strong><br><span style="font-family:monospace;font-size:11px;color:var(--gold)">UTR: ${esc(o.utr)}</span></td>
+          <td style="min-width:170px">
+            <select class="admin-select" style="font-size:11px;padding:6px;margin-bottom:6px" onchange="updateOrderStatus('${esc(o.id)}',this.value)">
+              ${['pending','verified','progress','revision','delivered','cancelled'].map(st=>`<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}
+            </select>
+            <input class="admin-input" style="font-size:11px;padding:6px" id="del_${esc(o.id)}" placeholder="Delivery link URL..." value="${esc(o.deliveryUrl||'')}">
+          </td>
+          <td style="white-space:nowrap">
+            <button type="button" class="admin-btn primary" onclick="saveOrderEdits('${esc(o.id)}')">Save</button>
+            <button type="button" class="admin-btn" onclick="viewOrderBrief('${esc(o.id)}')">View</button>
+            <button type="button" class="admin-btn danger" onclick="deleteOrder('${esc(o.id)}')">Del</button>
+          </td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div>` : '<div style="text-align:center;padding:24px;color:var(--muted)">No orders yet.</div>');
+
+  const custs = state.customers || [];
+  $('#crmCustomersBox').innerHTML = `<h3>👤 Customers Directory (${custs.length})</h3>` + (custs.length ? `
+    <div style="overflow-x:auto"><table class="admin-table">
+      <thead><tr><th>Name</th><th>WhatsApp</th><th>Email</th><th>Orders</th><th>Lifetime Spend</th></tr></thead>
+      <tbody>${custs.map(c=>`<tr>
+        <td><strong>${esc(c.name)}</strong></td>
+        <td><a href="https://wa.me/${esc(String(c.phone||'').replace(/\D/g,''))}" target="_blank" style="color:var(--cyan)">${esc(c.phone)}</a></td>
+        <td><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></td>
+        <td>${c.total_orders}</td>
+        <td><strong>${fmt(c.lifetime_spend)}</strong></td>
+      </tr>`).join('')}</tbody>
+    </table></div>` : '<div style="color:var(--muted);font-size:13px">Customer directory populates automatically as orders & quotes arrive.</div>');
+
+  const inqs = state.inquiries || [];
+  $('#crmInquiriesBox').innerHTML = `<h3>📩 Custom Quote Inquiries (${inqs.length})</h3>` + (inqs.length ? inqs.map(q=>`
+    <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--glass-b);margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>${esc(q.name)}</strong> · <span style="color:var(--cyan)">${esc(q.projectType)}</span> · <span style="color:var(--gold)">${esc(q.budget)}</span>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">${esc(q.phone)} · ${esc(q.email)}</div>
+        <div style="font-size:12px;margin-top:6px">${esc(q.brief)}</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <a href="https://wa.me/${esc(String(q.phone||'').replace(/\D/g,''))}" target="_blank" class="admin-btn success">💬 Reply</a>
+        <button type="button" class="admin-btn danger" onclick="deleteInquiry('${esc(q.id)}')">Del</button>
+      </div>
+    </div>
+  `).join('') : '<div style="color:var(--muted);font-size:13px">No custom quote requests yet.</div>');
+};
+
+window.updateOrderStatus = async function(id, status) {
+  const o = state.orders.find(x=>x.id===id); if (!o) return;
+  o.status = status; localStorage.setItem('kgd_orders', JSON.stringify(state.orders));
+  await api('/admin/orders/'+encodeURIComponent(id), {method:'PATCH', body:JSON.stringify({status})});
+  toast(`✓ Order #${id} → ${status}`, 'success');
+};
+window.saveOrderEdits = async function(id) {
+  const o = state.orders.find(x=>x.id===id); if (!o) return;
+  const deliveryUrl = document.getElementById('del_'+id)?.value.trim() || '';
+  o.deliveryUrl = deliveryUrl;
+  await api('/admin/orders/'+encodeURIComponent(id), {method:'PATCH', body:JSON.stringify({status:o.status, deliveryUrl})});
+  toast(`✓ Saved #${id}`, 'success');
+};
+window.viewOrderBrief = function(id) {
+  const o = state.orders.find(x=>x.id===id); if (!o) return;
+  alert(`Order #${o.id}\n\nCustomer: ${o.customer?.name}\nPhone: ${o.customer?.phone}\nEmail: ${o.customer?.email}\n\nItems: ${(o.items||[]).map(i=>i.title+'×'+i.qty).join(', ')}\nAdd-ons: ${(o.addons||[]).map(a=>a.name).join(', ')||'None'}\n\nTotal: ₹${o.total}\nUTR: ${o.utr}\n\nBrief:\n${o.brief||'-'}`);
+};
+window.deleteOrder = async function(id) {
+  if (!confirm(`Delete Order #${id}?`)) return;
+  await api('/admin/orders/'+encodeURIComponent(id), {method:'DELETE'});
+  state.orders = state.orders.filter(o=>o.id!==id);
+  localStorage.setItem('kgd_orders', JSON.stringify(state.orders));
+  window.renderCRMTable(); toast('✓ Order deleted');
+};
+window.deleteInquiry = async function(id) {
+  await api('/admin/inquiries/'+encodeURIComponent(id), {method:'DELETE'});
+  state.inquiries = state.inquiries.filter(q=>q.id!==id);
+  window.renderCRMTable(); toast('✓ Inquiry removed');
+};
+window.exportCRM = function(type) {
+  if (type==='json') {
+    downloadBlob(new Blob([JSON.stringify(state.orders,null,2)],{type:'application/json'}),'orders.json');
+  } else {
+    const headers = ['ID','Date','Name','Phone','Email','Items','Total','UTR','Status','Brief'];
+    const rows = state.orders.map(o=>[o.id, o.createdAt, o.customer?.name, o.customer?.phone, o.customer?.email, (o.items||[]).map(i=>i.title+'×'+i.qty).join('; '), o.total, o.utr, o.status, (o.brief||'').replace(/[\n,]/g,' ')]);
+    const csv = [headers, ...rows].map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    downloadBlob(new Blob([csv],{type:'text/csv'}),'orders.csv');
+  }
+  toast('✓ Exported','success');
+};
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
+}
+
+/* ---- SECTIONS TAB ---- */
+function renderAdminSections() {
+  const vis = state.layout?.visibility || {};
+  const keys = ['hero','process','packs','work','beforeAfter','quote','tracker','reviews','faq'];
+  return `
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:20px">🧩 Dynamic Sections & Feature Builder</h2>
+    <div class="admin-card">
+      <h3>Section Visibility</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:12px">
+        ${keys.map(s=>`
+          <label style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.04);cursor:pointer">
+            <input type="checkbox" id="vis_${s}" ${vis[s]!==false?'checked':''} style="width:18px;height:18px;accent-color:#6ea8ff">
+            <span style="font-size:13px;font-weight:700;text-transform:capitalize">${s}</span>
+          </label>
+        `).join('')}
+      </div>
+      <button type="button" class="admin-btn primary" onclick="saveLayoutSettings()">Save Section Visibility</button>
+    </div>
+    <div class="admin-card">
+      <h3>✨ Add New Custom Section / Feature Block</h3>
+      <div class="admin-row">
+        <div><label class="field-lbl">Eyebrow Tag</label><input class="admin-input" placeholder="NEW OFFER" id="newSecEyebrow"></div>
+        <div><label class="field-lbl">Title *</label><input class="admin-input" placeholder="Section Title" id="newSecTitle"></div>
+      </div>
+      <div class="admin-row">
+        <div><label class="field-lbl">CTA Button Text (optional)</label><input class="admin-input" placeholder="Claim Offer" id="newSecCtaText"></div>
+        <div><label class="field-lbl">CTA Link (optional)</label><input class="admin-input" placeholder="https://..." id="newSecCtaUrl"></div>
+      </div>
+      <label class="field-lbl">Content / Description *</label>
+      <textarea class="admin-textarea" placeholder="Write section details..." id="newSecDesc"></textarea>
+      <button type="button" class="admin-btn primary" style="margin-top:10px" onclick="createCustomSection()">+ Publish Custom Section</button>
+      <div style="margin-top:16px">
+        ${(state.customSections||[]).map(s=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:rgba(255,255,255,.03);margin-bottom:8px">
+            <div><strong>${esc(s.title)}</strong> <span style="font-size:11px;color:var(--muted)">(${esc(s.eyebrow||'Custom')})</span></div>
+            <button type="button" class="admin-btn danger" onclick="deleteCustomSection('${esc(s.id)}')">Delete</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>📣 Broadcast Notification to All Visitors (🔔)</h3>
+      <input class="admin-input" placeholder="Title (e.g. Weekend 20% Flash Sale)" id="bcastTitle" style="margin-bottom:8px">
+      <textarea class="admin-textarea" placeholder="Message..." id="bcastMsg"></textarea>
+      <button type="button" class="admin-btn primary" style="margin-top:10px" onclick="broadcastNotif()">📢 Send Live Broadcast</button>
+    </div>
+  `;
+}
+
+window.saveLayoutSettings = async function() {
+  const keys = ['hero','process','packs','work','beforeAfter','quote','tracker','reviews','faq'];
+  const visibility = {};
+  keys.forEach(k => { visibility[k] = Boolean(document.getElementById('vis_'+k)?.checked); });
+  state.layout.visibility = visibility;
+  await api('/admin/section-layout', {method:'PUT', body:JSON.stringify({visibility})});
+  applyBrandAndLayout(); toast('✓ Layout updated live','success');
+};
+window.createCustomSection = async function() {
+  const eyebrow = $('#newSecEyebrow').value.trim(), title = $('#newSecTitle').value.trim(), desc = $('#newSecDesc').value.trim();
+  const ctaText = $('#newSecCtaText').value.trim(), ctaUrl = $('#newSecCtaUrl').value.trim();
+  if (!title || !desc) { toast('Title & content required','error'); return; }
+  const payload = {eyebrow, title, desc, content:desc, ctaText, ctaUrl, active:true};
+  const r = await api('/admin/sections', {method:'POST', body:JSON.stringify(payload)});
+  state.customSections.push(r?.section || {id:'S-'+Date.now(), ...payload});
+  renderCustomSections(); renderAdminTab('sections'); toast('✓ Custom section published','success');
+};
+window.deleteCustomSection = async function(id) {
+  await api('/admin/sections/'+encodeURIComponent(id), {method:'DELETE'});
+  state.customSections = state.customSections.filter(s=>s.id!==id);
+  renderCustomSections(); renderAdminTab('sections'); toast('✓ Section deleted');
+};
+window.broadcastNotif = async function() {
+  const title = $('#bcastTitle').value.trim(), message = $('#bcastMsg').value.trim();
+  if (!title||!message) { toast('Fill both fields','error'); return; }
+  await api('/admin/notifications/broadcast', {method:'POST', body:JSON.stringify({title, message})});
+  pushNotif(title, message, 'broadcast');
+  toast('✓ Broadcast sent to all visitors','success');
+  $('#bcastTitle').value = ''; $('#bcastMsg').value = '';
+};
+
+/* ---- MEDIA TAB ---- */
+async function uploadFileToServer(file) {
+  const headers = {'X-File-Name': file.name, 'Content-Type': file.type || 'application/octet-stream'};
+  if (state.adminToken) headers['X-Admin-Token'] = state.adminToken;
+  const r = await fetch(API_BASE + '/admin/upload', {method:'POST', headers, body:file});
+  const j = await r.json().catch(()=>null);
+  if (!r.ok || !j?.ok) throw new Error(j?.error || 'Upload failed');
+  return j;
+}
+
+function renderAdminMedia() {
+  return `
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:20px">🖼️ Media & Before/After Manager</h2>
+    <div class="admin-card">
+      <h3>📤 Upload New Photo or Video</h3>
+      <div class="admin-row">
+        <div><label class="field-lbl">Title *</label><input class="admin-input" id="medTitle" placeholder="Project title"></div>
+        <div><label class="field-lbl">Type</label><select class="admin-select" id="medType"><option value="image">Image</option><option value="video">Video</option></select></div>
+        <div><label class="field-lbl">Category</label><select class="admin-select" id="medCat"><option value="video">Video</option><option value="design">Design</option><option value="web">Web</option></select></div>
+        <div><label class="field-lbl">Card Size</label><select class="admin-select" id="medSpan"><option value="normal">Normal</option><option value="wide">Wide</option><option value="large">Large</option></select></div>
+      </div>
+      <div class="admin-row">
+        <div><label class="field-lbl">Description</label><input class="admin-input" id="medDesc" placeholder="Short description"></div>
+        <div><label class="field-lbl">External URL (optional if uploading file)</label><input class="admin-input" id="medUrl" placeholder="https://..."></div>
+      </div>
+      <input type="file" id="medFile" accept="image/*,video/*" style="padding:8px 0;color:#fff">
+      <div><button type="button" class="admin-btn primary" id="medUploadBtn" style="margin-top:8px" onclick="uploadAndSaveMedia()">⬆ Upload & Publish Live</button></div>
+    </div>
+    <div class="admin-card">
+      <h3>Portfolio Items (${(state.media||[]).length})</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+        ${(state.media||[]).map(m=>`
+          <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--glass-b)">
+            <div style="font-size:13px;font-weight:700;margin-bottom:4px">${esc(m.title)}</div>
+            <div style="font-size:10px;color:var(--muted);text-transform:uppercase">${esc(m.type)} · ${esc(m.category)} · ${esc(m.span)}</div>
+            <button type="button" class="admin-btn danger" style="margin-top:10px;font-size:11px;padding:5px 10px" onclick="deleteMediaItem('${esc(m.id)}')">Delete</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>✨ Before / After Images</h3>
+      <div class="admin-row">
+        <div><label class="field-lbl">Before Image</label><input type="file" id="baBeforeFile" accept="image/*" style="color:#fff"></div>
+        <div><label class="field-lbl">After Image</label><input type="file" id="baAfterFile" accept="image/*" style="color:#fff"></div>
+      </div>
+      <button type="button" class="admin-btn primary" onclick="saveBeforeAfterImages()">Save Before / After</button>
+    </div>
+  `;
+}
+
+window.uploadAndSaveMedia = async function() {
+  const title = $('#medTitle').value.trim(), type = $('#medType').value, category = $('#medCat').value, span = $('#medSpan').value, desc = $('#medDesc').value.trim();
+  let src = $('#medUrl').value.trim(), storageId = '';
+  const file = $('#medFile').files[0];
+  if (!title) { toast('Title required','error'); return; }
+  if (!file && !src) { toast('Pick a file or paste URL','error'); return; }
+  const btn = $('#medUploadBtn'); btn.disabled = true; btn.textContent = 'Uploading...';
+  try {
+    if (file) {
+      const up = await uploadFileToServer(file);
+      src = up.url; storageId = up.storageId || '';
+    }
+    const item = {id:'M-'+Date.now(), title, type, category, span, desc, src, storageId};
+    await api('/admin/media', {method:'POST', body:JSON.stringify(item)});
+    state.media.unshift(item);
+    renderWork(); renderAdminTab('media'); toast('✓ Media uploaded live!','success');
+  } catch (e) {
+    toast(e.message || 'Upload failed','error');
+    btn.disabled = false; btn.textContent = '⬆ Upload & Publish Live';
+  }
+};
+window.deleteMediaItem = async function(id) {
+  await api('/admin/media/'+encodeURIComponent(id), {method:'DELETE'});
+  state.media = state.media.filter(m=>m.id!==id);
+  renderWork(); renderAdminTab('media'); toast('✓ Media deleted');
+};
+window.saveBeforeAfterImages = async function() {
+  const bf = $('#baBeforeFile').files[0], af = $('#baAfterFile').files[0];
+  if (!bf && !af) { toast('Select at least one image','error'); return; }
+  try {
+    if (bf) { const u = await uploadFileToServer(bf); state.brand.beforeUrl = u.url; }
+    if (af) { const u = await uploadFileToServer(af); state.brand.afterUrl = u.url; }
+    await api('/admin/brand', {method:'PUT', body:JSON.stringify({beforeUrl:state.brand.beforeUrl, afterUrl:state.brand.afterUrl})});
+    applyBrandAndLayout(); toast('✓ Before / After updated!','success');
+  } catch (e) { toast(e.message||'Failed','error'); }
+};
+
+/* ---- PACKS, ADDONS & PROMOS TAB ---- */
+function renderAdminPacks() {
+  return `
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:20px">📦 Packs, Add-ons & Promos</h2>
+    <div class="admin-card">
+      <h3>Add / Edit Service Pack</h3>
+      <input type="hidden" id="pkId">
+      <div class="admin-row">
+        <div><label class="field-lbl">Title *</label><input class="admin-input" id="pkTitle" placeholder="Pack title"></div>
+        <div><label class="field-lbl">Price (₹) *</label><input class="admin-input" id="pkPrice" type="number" placeholder="299"></div>
+        <div><label class="field-lbl">Category</label><select class="admin-select" id="pkCat"><option value="video">video</option><option value="design">design</option><option value="web">web</option></select></div>
+        <div><label class="field-lbl">Badge</label><select class="admin-select" id="pkBadge"><option value="">None</option><option value="pop">Popular</option><option value="best">Best Seller</option></select></div>
+      </div>
+      <div class="admin-row">
+        <div><label class="field-lbl">Icon</label><input class="admin-input" id="pkIcon" value="✨"></div>
+        <div><label class="field-lbl">Description</label><input class="admin-input" id="pkDesc" placeholder="Short summary"></div>
+      </div>
+      <label class="field-lbl">Features (one per line)</label>
+      <textarea class="admin-textarea" id="pkFeats" placeholder="30–45 sec reel&#10;2 Free Revisions"></textarea>
+      <button type="button" class="admin-btn primary" style="margin-top:10px" onclick="savePackForm()">Save Pack</button>
+    </div>
+    <div class="admin-card">
+      <h3>All Service Packs (${(state.packs||[]).length})</h3>
+      <div style="overflow-x:auto"><table class="admin-table">
+        <thead><tr><th>Pack</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead>
+        <tbody>${(state.packs||[]).map(p=>`<tr>
+          <td><strong>${esc(p.icon)} ${esc(p.title)}</strong></td>
+          <td>${esc(p.category)}</td>
+          <td><strong>${fmt(p.price)}</strong></td>
+          <td><button type="button" class="admin-btn" onclick="editPack('${esc(p.id)}')">Edit</button> <button type="button" class="admin-btn danger" onclick="deletePackItem('${esc(p.id)}')">Del</button></td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+    <div class="admin-card">
+      <h3>🎁 Add-ons & 🏷️ Promo Codes</h3>
+      <div class="admin-row">
+        <input class="admin-input" id="prCode" placeholder="Promo Code (e.g. DIWALI20)">
+        <select class="admin-select" id="prType"><option value="percent">% Off</option><option value="flat">₹ Flat Off</option></select>
+        <input class="admin-input" id="prVal" type="number" placeholder="20">
+        <button type="button" class="admin-btn primary" onclick="savePromoForm()">+ Add Promo</button>
+      </div>
+      ${(state.promos||[]).map(p=>`<div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:10px;margin-bottom:6px"><span><strong>${esc(p.code)}</strong> — ${p.value}${p.type==='flat'?'₹':'%'} off (${p.uses||0} uses)</span><button type="button" class="admin-btn danger" onclick="deletePromoItem('${esc(p.code)}')">Del</button></div>`).join('')}
+    </div>
+  `;
+}
+
+window.editPack = function(id) {
+  const p = state.packs.find(x=>x.id===id); if (!p) return;
+  $('#pkId').value = p.id; $('#pkTitle').value = p.title; $('#pkPrice').value = p.price;
+  $('#pkCat').value = p.category; $('#pkBadge').value = p.badge||''; $('#pkIcon').value = p.icon||'✨';
+  $('#pkDesc').value = p.desc||''; $('#pkFeats').value = (p.features||[]).join('\n');
+};
+window.savePackForm = async function() {
+  const id = $('#pkId').value || 'p-' + Date.now();
+  const pack = {
+    id, title: $('#pkTitle').value.trim(), price: parseInt($('#pkPrice').value||0,10),
+    category: $('#pkCat').value, badge: $('#pkBadge').value, icon: $('#pkIcon').value.trim()||'✨',
+    desc: $('#pkDesc').value.trim(), features: $('#pkFeats').value.split('\n').map(x=>x.trim()).filter(Boolean), active:1
+  };
+  if (!pack.title || !pack.price) { toast('Title & price required','error'); return; }
+  await api('/admin/packs', {method:'POST', body:JSON.stringify(pack)});
+  const idx = state.packs.findIndex(x=>x.id===id);
+  if (idx>=0) state.packs[idx] = pack; else state.packs.push(pack);
+  renderPacks(); renderAdminTab('packs'); toast('✓ Pack saved','success');
+};
+window.deletePackItem = async function(id) {
+  await api('/admin/packs/'+encodeURIComponent(id), {method:'DELETE'});
+  state.packs = state.packs.filter(p=>p.id!==id);
+  renderPacks(); renderAdminTab('packs'); toast('✓ Pack deleted');
+};
+window.savePromoForm = async function() {
+  const code = $('#prCode').value.trim().toUpperCase(), type = $('#prType').value, value = parseInt($('#prVal').value||0,10);
+  if (!code || !value) { toast('Code & value required','error'); return; }
+  await api('/admin/promos', {method:'POST', body:JSON.stringify({code,type,value,active:true})});
+  const idx = state.promos.findIndex(p=>p.code===code);
+  if (idx>=0) state.promos[idx] = {code,type,value,active:true,uses:state.promos[idx].uses||0};
+  else state.promos.push({code,type,value,active:true,uses:0});
+  renderAdminTab('packs'); toast('✓ Promo saved','success');
+};
+window.deletePromoItem = async function(code) {
+  await api('/admin/promos/'+encodeURIComponent(code), {method:'DELETE'});
+  state.promos = state.promos.filter(p=>p.code!==code);
+  renderAdminTab('packs'); toast('✓ Promo deleted');
+};
+
+/* ---- CONTENT TAB ---- */
+function renderAdminContent() {
+  return `
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:20px">📝 Reviews, FAQs & Legal</h2>
+    <div class="admin-card">
+      <h3>⭐ Add Client Review</h3>
+      <div class="admin-row">
+        <input class="admin-input" id="rvName" placeholder="Client Name">
+        <input class="admin-input" id="rvRole" placeholder="Role / Channel">
+        <select class="admin-select" id="rvRate"><option value="5">5 ★</option><option value="4">4 ★</option></select>
+      </div>
+      <textarea class="admin-textarea" id="rvText" placeholder="Review text..." style="margin-bottom:8px"></textarea>
+      <button type="button" class="admin-btn primary" onclick="saveReviewForm()">+ Save Review</button>
+      <div style="margin-top:12px">${(state.reviews||[]).map(r=>`<div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:10px;margin-bottom:6px"><span><strong>${esc(r.name)}</strong> (${esc(r.role)}): "${esc(r.text.slice(0,60))}..."</span><button type="button" class="admin-btn danger" onclick="deleteReviewItem('${esc(r.id)}')">Del</button></div>`).join('')}</div>
+    </div>
+    <div class="admin-card">
+      <h3>❓ Add FAQ</h3>
+      <input class="admin-input" id="fqQ" placeholder="Question" style="margin-bottom:8px">
+      <textarea class="admin-textarea" id="fqA" placeholder="Answer..." style="margin-bottom:8px"></textarea>
+      <button type="button" class="admin-btn primary" onclick="saveFaqForm()">+ Save FAQ</button>
+      <div style="margin-top:12px">${(state.faqs||[]).map(f=>`<div style="display:flex;justify-content:space-between;padding:8px 10px;background:rgba(255,255,255,.03);border-radius:10px;margin-bottom:6px"><span><strong>${esc(f.q)}</strong></span><button type="button" class="admin-btn danger" onclick="deleteFaqItem('${esc(f.id)}')">Del</button></div>`).join('')}</div>
+    </div>
+  `;
+}
+window.saveReviewForm = async function() {
+  const r = {id:'rev-'+Date.now(), name:$('#rvName').value.trim(), role:$('#rvRole').value.trim(), rating:parseInt($('#rvRate').value,10), text:$('#rvText').value.trim()};
+  if (!r.name || !r.text) { toast('Name & review required','error'); return; }
+  await api('/admin/reviews', {method:'POST', body:JSON.stringify(r)});
+  state.reviews.push(r); renderReviews(); renderAdminTab('content'); toast('✓ Review added','success');
+};
+window.deleteReviewItem = async function(id) {
+  await api('/admin/reviews/'+encodeURIComponent(id), {method:'DELETE'});
+  state.reviews = state.reviews.filter(r=>r.id!==id); renderReviews(); renderAdminTab('content');
+};
+window.saveFaqForm = async function() {
+  const f = {id:'faq-'+Date.now(), q:$('#fqQ').value.trim(), a:$('#fqA').value.trim()};
+  if (!f.q || !f.a) { toast('Question & answer required','error'); return; }
+  await api('/admin/faqs', {method:'POST', body:JSON.stringify(f)});
+  state.faqs.push(f); renderFAQ(); renderAdminTab('content'); toast('✓ FAQ added','success');
+};
+window.deleteFaqItem = async function(id) {
+  await api('/admin/faqs/'+encodeURIComponent(id), {method:'DELETE'});
+  state.faqs = state.faqs.filter(f=>f.id!==id); renderFAQ(); renderAdminTab('content');
+};
+
+/* ---- BRAND TAB ---- */
+function renderAdminBrand() {
+  const b = state.brand;
+  return `
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:20px">🎨 Brand & Theme Customizer</h2>
+    <div class="admin-card">
+      <h3>Brand Info & Contacts</h3>
+      <div class="admin-row">
+        <div><label class="field-lbl">Brand Name</label><input class="admin-input" id="brName" value="${esc(b.brand)}"></div>
+        <div><label class="field-lbl">Owner Name</label><input class="admin-input" id="brOwner" value="${esc(b.owner)}"></div>
+      </div>
+      <div class="admin-row">
+        <div><label class="field-lbl">WhatsApp (with 91)</label><input class="admin-input" id="brWa" value="${esc(b.wa)}"></div>
+        <div><label class="field-lbl">UPI ID</label><input class="admin-input" id="brUpi" value="${esc(b.upi)}"></div>
+      </div>
+      <div class="admin-row">
+        <div><label class="field-lbl">Notification Email</label><input class="admin-input" id="brEmail" value="${esc(b.email)}"></div>
+        <div><label class="field-lbl">Default Promo Code</label><input class="admin-input" id="brPromo" value="${esc(b.promoCode)}"></div>
+      </div>
+      <div class="admin-row">
+        <div><label class="field-lbl">Availability Badge</label><input class="admin-input" id="brAvail" value="${esc(b.availability)}"></div>
+        <div><label class="field-lbl">Announcement Pill</label><input class="admin-input" id="brAnnounce" value="${esc(b.announcementText)}"></div>
+      </div>
+      <div class="admin-row">
+        <div><label class="field-lbl">Primary Color</label><input type="color" id="brCol1" value="${esc(b.primaryColor||'#6ea8ff')}" style="width:100%;height:40px;border-radius:10px;border:1px solid var(--glass-b);background:transparent"></div>
+        <div><label class="field-lbl">Accent Color</label><input type="color" id="brCol2" value="${esc(b.accentColor||'#9b6cff')}" style="width:100%;height:40px;border-radius:10px;border:1px solid var(--glass-b);background:transparent"></div>
+      </div>
+      <div class="admin-row">
+        <div><label class="field-lbl">Upload New Logo</label><input type="file" id="brLogoFile" accept="image/*" style="color:#fff"></div>
+      </div>
+      <button type="button" class="admin-btn primary" onclick="saveBrandForm()">Save & Apply Live</button>
+    </div>
+  `;
+}
+
+window.saveBrandForm = async function() {
+  const logoFile = $('#brLogoFile')?.files?.[0];
+  let logoUrl = state.brand.logoUrl;
+  if (logoFile) {
+    try { const u = await uploadFileToServer(logoFile); logoUrl = u.url; } catch (e) { toast(e.message,'error'); return; }
+  }
+  const updates = {
+    brand: $('#brName').value.trim(), owner: $('#brOwner').value.trim(),
+    wa: $('#brWa').value.trim(), waDisplay: $('#brWa').value.trim().slice(-10),
+    upi: $('#brUpi').value.trim(), email: $('#brEmail').value.trim(),
+    promoCode: $('#brPromo').value.trim().toUpperCase(),
+    availability: $('#brAvail').value.trim(), announcementText: $('#brAnnounce').value.trim(),
+    primaryColor: $('#brCol1').value, accentColor: $('#brCol2').value, logoUrl
+  };
+  Object.assign(state.brand, updates);
+  await api('/admin/brand', {method:'PUT', body:JSON.stringify(updates)});
+  applyBrandAndLayout(); toast('✓ Brand & theme updated live','success');
+};
+
+/* ---- SETTINGS TAB ---- */
+function renderAdminSettings() {
+  const ec = state.emailConfig || {};
+  return `
+    <h2 style="font-size:22px;font-weight:900;margin-bottom:20px">⚙️ Email, Security & Backup</h2>
+    <div class="admin-card">
+      <h3>📧 Automatic Order Email Setup (${esc(ec.ownerEmail||state.brand.email)})</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">
+        Enter a Gmail App Password OR a free Web3Forms Access Key to send direct server emails. (Without these, FormSubmit fallback automatically sends emails to ${esc(state.brand.email)} after 1-click inbox verification.)
+      </p>
+      <div class="admin-row">
+        <div><label class="field-lbl">Destination Email</label><input class="admin-input" id="emOwner" value="${esc(ec.ownerEmail||state.brand.email)}"></div>
+        <div><label class="field-lbl">Web3Forms Access Key (Optional)</label><input class="admin-input" id="emW3f" placeholder="${ec.hasWeb3formsKey?'Configured ✓':'Optional free key'}"></div>
+      </div>
+      <div class="admin-row">
+        <div><label class="field-lbl">SMTP User (Gmail)</label><input class="admin-input" id="emUser" value="${esc(ec.smtpUser||state.brand.email)}"></div>
+        <div><label class="field-lbl">Gmail App Password</label><input class="admin-input" id="emPass" type="password" placeholder="${ec.hasSmtpPass?'Saved ✓ (leave blank to keep)':'16-char Gmail App Password'}"></div>
+      </div>
+      <button type="button" class="admin-btn primary" onclick="saveEmailConfigForm()">Save Email Config</button>
+      <button type="button" class="admin-btn" style="margin-left:8px" onclick="sendTestEmailBtn()">Send Test Email</button>
+    </div>
+    <div class="admin-card">
+      <h3>🔐 Change Admin Password</h3>
+      <div class="admin-row">
+        <input type="password" class="admin-input" id="newPw" placeholder="New password (6+ chars)">
+        <input type="password" class="admin-input" id="newPw2" placeholder="Confirm password">
+      </div>
+      <button type="button" class="admin-btn primary" onclick="changePw()">Change Password</button>
+    </div>
+    <div class="admin-card">
+      <h3>💾 Backup & Restore</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="admin-btn primary" onclick="downloadFullBackup()">📥 Download Full JSON Backup</button>
+        <button type="button" class="admin-btn primary" onclick="exportCRM('csv')">📊 Download Orders CSV</button>
+        <input type="file" id="restoreJsonFile" accept="application/json" style="color:#fff">
+        <button type="button" class="admin-btn" onclick="restoreBackupFile()">📤 Restore JSON</button>
+      </div>
+    </div>
+    <div class="admin-card">
+      <h3>📋 Audit Log</h3>
+      ${(state.auditLogs||[]).slice(0,20).map(a=>`<div style="font-size:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)"><strong>${esc(a.action)}</strong> — ${esc(a.detail)} <span style="color:var(--dim)">(${new Date(a.created_at).toLocaleString('en-IN')})</span></div>`).join('') || '<div style="font-size:13px;color:var(--muted)">No audit logs yet.</div>'}
+    </div>
+  `;
+}
+
+window.saveEmailConfigForm = async function() {
+  const payload = {
+    ownerEmail: $('#emOwner').value.trim(),
+    smtpUser: $('#emUser').value.trim(),
+    smtpPass: $('#emPass').value.trim(),
+    web3formsKey: $('#emW3f').value.trim()
+  };
+  await api('/admin/email-config', {method:'PUT', body:JSON.stringify(payload)});
+  toast('✓ Email settings saved','success'); window.refreshAdminData();
+};
+window.sendTestEmailBtn = async function() {
+  const r = await api('/admin/test-email', {method:'POST'});
+  if (r?.ok) toast('✓ Test email sent to ' + state.brand.email, 'success');
+  else {
+    await sendFormSubmitFallback('✅ Test Email — Krishna Graphic Designing', {Message:'Test email from Krishna Graphic Designing Control Center.'});
+    toast('Test email sent via FormSubmit fallback (check inbox/spam)!', 'info');
+  }
+};
+window.changePw = async function() {
+  const p1 = $('#newPw').value, p2 = $('#newPw2').value;
+  if (!p1 || p1 !== p2) { toast('Passwords do not match','error'); return; }
+  if (p1.length < 6) { toast('Password must be 6+ chars','error'); return; }
+  const r = await api('/admin/change-password', {method:'POST', body:JSON.stringify({newPassword:p1})});
+  if (r?.ok) { toast('✓ Password changed securely','success'); $('#newPw').value=''; $('#newPw2').value=''; }
+  else toast(r?.error || 'Could not update password','error');
+};
+window.downloadFullBackup = async function() {
+  const b = await api('/admin/backup');
+  if (b && !b.__error) downloadBlob(new Blob([JSON.stringify(b,null,2)],{type:'application/json'}), 'kgd-full-backup.json');
+  else window.exportCRM('json');
+};
+window.restoreBackupFile = async function() {
+  const f = $('#restoreJsonFile').files[0]; if (!f) { toast('Select a JSON backup file','error'); return; }
+  const txt = await f.text();
+  const r = await api('/admin/restore', {method:'POST', body:txt});
+  if (r?.ok) { toast('✓ Backup restored!','success'); await loadData(); applyBrandAndLayout(); renderPacks(); renderWork(); renderReviews(); renderFAQ(); window.refreshAdminData(); }
+  else toast('Restore failed','error');
+};
+
+/* ============ SOUND, SCROLL, COUNTERS, CURSOR, INIT ============ */
+$('#soundToggle').addEventListener('click', () => {
+  state.soundOn = !state.soundOn; localStorage.setItem('kgd_sound', JSON.stringify(state.soundOn));
+  $('#soundToggle').textContent = state.soundOn ? '🔊' : '🔇';
+  if (state.soundOn) beep(880,0.08);
+  toast(state.soundOn ? 'Sound ON' : 'Sound OFF');
+});
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY, total = document.documentElement.scrollHeight - window.innerHeight;
+  $('#scrollProgress').style.width = (total > 0 ? (scrolled/total*100) : 0) + '%';
+  $('#backTop').classList.toggle('show', scrolled > 400);
+}, {passive:true});
+$('#backTop').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+}, {threshold:0.1});
+
+function initCounters() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec||'0'), suf = el.dataset.suffix||'';
+      const dur = 1200; let start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        const p = Math.min((ts-start)/dur, 1), val = target*(1-Math.pow(1-p,3));
+        el.textContent = (dec?val.toFixed(dec):Math.floor(val)) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step); obs.unobserve(el);
+    });
+  }, {threshold:0.4});
+  $$('[data-count]').forEach(el=>obs.observe(el));
+}
+
+function initCursor() {
+  if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const c = $('#cursor');
+  window.addEventListener('mousemove', e => { if (!bgPaused) { c.style.left = e.clientX+'px'; c.style.top = e.clientY+'px'; } }, {passive:true});
+  document.addEventListener('mouseover', e => { if (e.target.closest('a,button,input,textarea,select,.work-card,.pack-card,.filter-tab,.faq-q,.admin-tab')) c.classList.add('hover'); });
+  document.addEventListener('mouseout', e => { if (e.target.closest('a,button,input,textarea,select,.work-card,.pack-card,.filter-tab,.faq-q,.admin-tab')) c.classList.remove('hover'); });
+}
+
+async function init() {
+  $('#year').textContent = new Date().getFullYear();
+  await loadData();
+  applyBrandAndLayout();
+  renderPacks();
+  renderWork();
+  renderCustomSections();
+  renderReviews();
+  renderFAQ();
+  renderMarquee();
+  updateCartUI();
+  updateNotifBadge();
+  $$('.reveal').forEach(el=>revealObs.observe(el));
+  initCounters();
+  initBA();
+  initCursor();
+  init3D();
+  initChips();
+  $('#soundToggle').textContent = state.soundOn ? '🔊' : '🔇';
+  if (!state.notifications.length) {
+    pushNotif('👋 Welcome!', 'Use FIRST15 for 15% off your first order. Tap 🔔 for live updates.', 'info');
+  }
+  setTimeout(() => {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().then(p => { if (p==='granted') pushNotif('🔔 Alerts Enabled', "You'll receive live order status updates.", 'info'); }).catch(()=>{});
+    }
+  }, 6000);
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.shiftKey && e.key==='A') { e.preventDefault(); $('#adminBtn').click(); }
+  });
+}
+init();
+</script>
+</body>
+</html>
