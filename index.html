@@ -1622,6 +1622,28 @@ async function loadData() {
       localStorage.setItem('kgd_notifs', JSON.stringify(state.notifications.slice(-50)));
     }
   }
+  // Safe asset continuity & local user-review persistence fallback
+  if (['./media/logo_1798304062598.png', './media/krishna-vector-logo.svg'].includes(state.brand.logoUrl)) {
+    state.brand.logoUrl = './media/krishna-main-logo.jpg';
+  }
+  state.media = (state.media || []).map(m => {
+    if (m.src === './media/viral-gaming-thumbnail.png' || m.src === './media/def-thumb-1_1798312360980.png') {
+      return {...m, src:'./media/viral-gaming-thumbnail.jpg'};
+    }
+    if (m.src === './media/aurora-brand-identity.png' || m.src === './media/def-brand-1_1798312394119.png') {
+      return {...m, src:'./media/aurora-brand-identity.jpg'};
+    }
+    return m;
+  });
+  try {
+    const localRevs = JSON.parse(localStorage.getItem('kgd_user_reviews') || '[]');
+    if (Array.isArray(localRevs) && localRevs.length) {
+      const seen = new Set(state.reviews.map(x => x.id));
+      for (const r of localRevs) {
+        if (!seen.has(r.id)) state.reviews.unshift(r);
+      }
+    }
+  } catch {}
 }
 
 /* ============ RENDER SECTIONS ============ */
@@ -1726,9 +1748,43 @@ window.submitClientReview = async function(e) {
   const btn = $('#revSubmitBtn');
   if (btn) { btn.disabled = true; btn.textContent = 'Publishing...'; }
   const payload = { name, role, service, orderId, rating, text };
-  const res = await api('/reviews', { method: 'POST', body: JSON.stringify(payload) });
   const roleLabel = [role, service, orderId ? (orderId.startsWith('#') ? orderId : '#' + orderId.toUpperCase()) : ''].filter(Boolean).join(' • ') || 'Verified Client';
+  const res = await api('/reviews', { method: 'POST', body: JSON.stringify(payload) });
   const savedReview = res?.review || { id: 'rev-' + Date.now(), name, role: roleLabel, text, rating };
+  if (!res || res.__error) {
+    try {
+      const cached = JSON.parse(localStorage.getItem('kgd_user_reviews') || '[]');
+      cached.unshift(savedReview);
+      localStorage.setItem('kgd_user_reviews', JSON.stringify(cached.slice(0, 30)));
+    } catch {}
+    const fbInq = await api('/inquiries', {
+      method: 'POST',
+      body: JSON.stringify({
+        name,
+        phone: orderId || 'Client Review',
+        email: 'review@client.feedback',
+        projectType: `Client Review (${rating}/5)`,
+        budget: service,
+        reference: roleLabel,
+        brief: text
+      })
+    });
+    if (!fbInq || fbInq.__error || !fbInq.emailSent) {
+      sendFormSubmitFallback(`New Client Review (${rating}/5) — ${name}`, {
+        Client: name,
+        Role_Service: roleLabel,
+        Rating: `${rating} / 5`,
+        Review: text
+      });
+    }
+  } else if (!res.emailSent) {
+    sendFormSubmitFallback(`New Client Review (${rating}/5) — ${name}`, {
+      Client: name,
+      Role_Service: roleLabel,
+      Rating: `${rating} / 5`,
+      Review: text
+    });
+  }
   state.reviews.unshift(savedReview);
   renderReviews();
   e.target.reset();
